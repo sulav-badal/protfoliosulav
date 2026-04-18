@@ -1,64 +1,123 @@
 import { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
+import { Line } from '@react-three/drei';
 import * as THREE from 'three';
 import { THEME } from '../../data/content';
 
-// PCB substrate — the main floor board
+// ─── PCB SUBSTRATE ───────────────────────────────────────────
 export function PCBSubstrate() {
   return (
-    <group position={[0, -0.5, 0]}>
-      {/* Main board */}
-      <mesh receiveShadow rotation-x={-Math.PI / 2}>
-        <planeGeometry args={[28, 20]} />
-        <meshStandardMaterial
-          color={THEME.pcbGreen}
-          roughness={0.4}
-          metalness={0.3}
-        />
+    <group position={[0, 0, 0]}>
+      {/* Main FR4 board */}
+      <mesh receiveShadow rotation-x={-Math.PI / 2} position={[0, 0, 0]}>
+        <planeGeometry args={[34, 26]} />
+        <meshStandardMaterial color="#0b2214" roughness={0.55} metalness={0.15} />
       </mesh>
-      {/* Board edge bevel */}
-      <mesh position={[0, -0.08, 0]}>
-        <boxGeometry args={[28.2, 0.12, 20.2]} />
-        <meshStandardMaterial color="#0d1f12" roughness={0.6} metalness={0.5} />
+      {/* Board thickness */}
+      <mesh position={[0, -0.09, 0]}>
+        <boxGeometry args={[34, 0.16, 26]} />
+        <meshStandardMaterial color="#091c10" roughness={0.6} metalness={0.2} />
       </mesh>
-      {/* Copper layer underneath */}
-      <mesh position={[0, -0.14, 0]}>
-        <boxGeometry args={[28, 0.06, 20]} />
-        <meshStandardMaterial color="#b87333" roughness={0.3} metalness={0.8} />
+      {/* Copper bottom */}
+      <mesh position={[0, -0.18, 0]}>
+        <boxGeometry args={[34, 0.04, 26]} />
+        <meshStandardMaterial color="#b07020" roughness={0.25} metalness={0.95} />
       </mesh>
+      {/* Gold edge plating */}
+      {[
+        [17, -0.09, 0,  0.06, 0.2, 26],
+        [-17, -0.09, 0, 0.06, 0.2, 26],
+        [0, -0.09, 13,  34, 0.2, 0.06],
+        [0, -0.09, -13, 34, 0.2, 0.06],
+      ].map(([x,y,z,w,h,d], i) => (
+        <mesh key={i} position={[x, y, z]}>
+          <boxGeometry args={[w, h, d]} />
+          <meshStandardMaterial color="#c8941a" roughness={0.1} metalness={0.98} />
+        </mesh>
+      ))}
+      {/* Mounting holes */}
+      {[[-15.5,-0.09,-11.5],[15.5,-0.09,-11.5],[-15.5,-0.09,11.5],[15.5,-0.09,11.5]].map(([x,y,z],i)=>(
+        <group key={i} position={[x, y, z]}>
+          <mesh>
+            <cylinderGeometry args={[0.22, 0.22, 0.22, 12]} />
+            <meshStandardMaterial color="#c8941a" roughness={0.1} metalness={0.98} />
+          </mesh>
+          <mesh>
+            <cylinderGeometry args={[0.1, 0.1, 0.25, 12]} />
+            <meshStandardMaterial color="#0a0a0a" />
+          </mesh>
+        </group>
+      ))}
     </group>
   );
 }
 
-// A single glowing PCB trace segment
-function TraceSegment({ start, end, width = 0.04, active = true, delay = 0 }) {
-  const meshRef = useRef();
-  const dir = new THREE.Vector3().subVectors(
-    new THREE.Vector3(...end),
-    new THREE.Vector3(...start)
+// ─── VIA HOLES GRID ──────────────────────────────────────────
+export function ViaHoles() {
+  const positions = useMemo(() => {
+    const pts = [];
+    for (let x = -14; x <= 14; x += 2.5) {
+      for (let z = -10; z <= 10; z += 2.5) {
+        if (Math.abs(x) < 4 && Math.abs(z) < 3.5) continue; // skip Arduino area
+        pts.push([x, 0.02, z]);
+      }
+    }
+    return pts;
+  }, []);
+
+  return (
+    <>
+      {positions.map(([x, y, z], i) => (
+        <group key={i} position={[x, y, z]}>
+          <mesh>
+            <cylinderGeometry args={[0.12, 0.12, 0.06, 8]} />
+            <meshStandardMaterial color="#c8941a" roughness={0.1} metalness={0.95} />
+          </mesh>
+          <mesh position={[0, 0.02, 0]}>
+            <cylinderGeometry args={[0.055, 0.055, 0.08, 8]} />
+            <meshStandardMaterial color="#050d08" />
+          </mesh>
+        </group>
+      ))}
+    </>
   );
-  const length = dir.length();
-  const center = new THREE.Vector3(...start).add(dir.clone().multiplyScalar(0.5));
+}
+
+// ─── COPPER PAD ──────────────────────────────────────────────
+export function CopperPad({ position, size = [0.4, 0.015, 0.28] }) {
+  return (
+    <mesh position={position}>
+      <boxGeometry args={size} />
+      <meshStandardMaterial color="#c8941a" roughness={0.1} metalness={0.95} />
+    </mesh>
+  );
+}
+
+// ─── ANIMATED TRACE SEGMENT ──────────────────────────────────
+function TraceSegment({ start, end, width = 0.045, color = THEME.accent, delay = 0, dimmed = false }) {
+  const ref = useRef();
+  const s = new THREE.Vector3(...start);
+  const e = new THREE.Vector3(...end);
+  const dir = new THREE.Vector3().subVectors(e, s);
+  const len = dir.length();
+  const mid = s.clone().add(dir.clone().multiplyScalar(0.5));
   const angle = Math.atan2(dir.x, dir.z);
 
   useFrame(({ clock }) => {
-    if (!meshRef.current) return;
-    const t = (clock.getElapsedTime() + delay) % 3;
-    const intensity = active ? (0.8 + Math.sin(t * 2) * 0.2) * 2.5 : 0;
-    meshRef.current.material.emissiveIntensity = intensity;
+    if (!ref.current) return;
+    const t = clock.getElapsedTime();
+    ref.current.material.emissiveIntensity = dimmed
+      ? 0.5 + Math.sin(t * 1.2 + delay) * 0.2
+      : 2.5 + Math.sin(t * 2.5 + delay) * 0.8;
   });
 
   return (
-    <mesh
-      ref={meshRef}
-      position={[center.x, center.y, center.z]}
-      rotation-y={angle}
-    >
-      <boxGeometry args={[width, 0.015, length]} />
+    <mesh ref={ref} position={[mid.x, mid.y, mid.z]} rotation-y={angle}>
+      <boxGeometry args={[width, 0.018, len]} />
       <meshStandardMaterial
-        color={THEME.accent}
-        emissive={THEME.accent}
-        emissiveIntensity={active ? 2 : 0}
+        color={color}
+        emissive={color}
+        emissiveIntensity={2.5}
         roughness={0.1}
         metalness={0.9}
         toneMapped={false}
@@ -67,157 +126,218 @@ function TraceSegment({ start, end, width = 0.04, active = true, delay = 0 }) {
   );
 }
 
-// Energy pulse bead that travels along a path
-function EnergyPulse({ path, speed = 1.2, color = THEME.accent, size = 0.06 }) {
-  const meshRef = useRef();
-  const progressRef = useRef(Math.random());
+// ─── ENERGY PULSE BEAD ───────────────────────────────────────
+function Pulse({ path, speed = 1, color = THEME.accent, size = 0.07 }) {
+  const ref = useRef();
+  const t = useRef(Math.random());
+  const curve = useMemo(() => new THREE.CatmullRomCurve3(path.map(p => new THREE.Vector3(...p))), [path]);
 
-  const curve = useMemo(() => {
-    const pts = path.map(p => new THREE.Vector3(...p));
-    return new THREE.CatmullRomCurve3(pts);
-  }, [path]);
-
-  useFrame((_, delta) => {
-    progressRef.current = (progressRef.current + delta * speed * 0.12) % 1;
-    const pos = curve.getPoint(progressRef.current);
-    if (meshRef.current) {
-      meshRef.current.position.copy(pos);
-    }
+  useFrame((_, dt) => {
+    t.current = (t.current + dt * speed * 0.1) % 1;
+    const p = curve.getPoint(t.current);
+    if (ref.current) ref.current.position.copy(p);
   });
 
   return (
-    <mesh ref={meshRef}>
+    <mesh ref={ref}>
       <sphereGeometry args={[size, 8, 8]} />
-      <meshStandardMaterial
-        color={color}
-        emissive={color}
-        emissiveIntensity={4}
-        toneMapped={false}
-      />
+      <meshStandardMaterial color={color} emissive={color} emissiveIntensity={6} toneMapped={false} />
     </mesh>
   );
 }
 
-// Main circuit traces layout
+// ─── FULL CIRCUIT TRACE NETWORK ──────────────────────────────
 export function CircuitTraces({ active = true }) {
-  // Each trace: [start, end] in world coords at y=0
-  const traces = useMemo(() => [
-    // From center outward — N/S/E/W spines
-    { start: [0, 0, 0],   end: [6, 0, 0],   delay: 0 },
-    { start: [0, 0, 0],   end: [-6, 0, 0],  delay: 0.3 },
-    { start: [0, 0, 0],   end: [0, 0, 6],   delay: 0.6 },
-    { start: [0, 0, 0],   end: [0, 0, -6],  delay: 0.9 },
-    // Secondary branches
-    { start: [6, 0, 0],   end: [6, 0, 3],   delay: 1.0 },
-    { start: [6, 0, 0],   end: [6, 0, -3],  delay: 1.1 },
-    { start: [-6, 0, 0],  end: [-6, 0, 3],  delay: 1.2 },
-    { start: [-6, 0, 0],  end: [-6, 0, -3], delay: 1.3 },
-    { start: [0, 0, 6],   end: [3, 0, 6],   delay: 1.4 },
-    { start: [0, 0, 6],   end: [-3, 0, 6],  delay: 1.5 },
-    { start: [0, 0, -6],  end: [3, 0, -6],  delay: 1.6 },
-    { start: [0, 0, -6],  end: [-3, 0, -6], delay: 1.7 },
-    // Diagonal connectors
-    { start: [3, 0, 3],   end: [6, 0, 3],   delay: 2.0 },
-    { start: [-3, 0, 3],  end: [-6, 0, 3],  delay: 2.1 },
-    { start: [3, 0, -3],  end: [6, 0, -3],  delay: 2.2 },
-    { start: [-3, 0, -3], end: [-6, 0, -3], delay: 2.3 },
-    // Module connection traces
-    { start: [6, 0, 0],   end: [8, 0, 0],   delay: 2.5 },
-    { start: [-6, 0, 0],  end: [-8, 0, 0],  delay: 2.6 },
-    { start: [0, 0, 6],   end: [0, 0, 8],   delay: 2.7 },
-    { start: [0, 0, -6],  end: [0, 0, -8],  delay: 2.8 },
-  ], []);
+  const Y = 0.02; // trace height above PCB
+
+  // [start, end, color, width, delay]
+  const traces = [
+    // === MAIN POWER BUSES (red/orange) ===
+    [[-16,Y,0],[16,Y,0], '#ff4400', 0.07, 0],
+    [[-16,Y,2],[16,Y,2], '#ff4400', 0.05, 0.2],
+    [[0,Y,-12],[0,Y,12], '#ff4400', 0.07, 0.1],
+
+    // === GROUND BUSES (blue) ===
+    [[-16,Y,-1],[16,Y,-1], '#0044ff', 0.055, 0.3],
+    [[-16,Y,1],[16,Y,1],   '#0044ff', 0.04,  0.4],
+
+    // === SIGNAL TRACES — main cyan ===
+    // From center Arduino out
+    [[0,Y,0],[8,Y,0],   THEME.accent, 0.05, 0],
+    [[0,Y,0],[-8,Y,0],  THEME.accent, 0.05, 0.2],
+    [[0,Y,0],[0,Y,6],   THEME.accent, 0.05, 0.4],
+    [[0,Y,0],[0,Y,-6],  THEME.accent, 0.05, 0.6],
+    // North/south branches
+    [[8,Y,0],[8,Y,4],   THEME.accent, 0.04, 0.5],
+    [[8,Y,0],[8,Y,-4],  THEME.accent, 0.04, 0.6],
+    [[-8,Y,0],[-8,Y,4], THEME.accent, 0.04, 0.7],
+    [[-8,Y,0],[-8,Y,-4],THEME.accent, 0.04, 0.8],
+    // East/west branches
+    [[0,Y,6],[4,Y,6],   THEME.accent, 0.04, 0.9],
+    [[0,Y,6],[-4,Y,6],  THEME.accent, 0.04, 1.0],
+    [[0,Y,-6],[4,Y,-6], THEME.accent, 0.04, 1.1],
+    [[0,Y,-6],[-4,Y,-6],THEME.accent, 0.04, 1.2],
+    // Module connections
+    [[8,Y,4],[10,Y,4],  THEME.accent, 0.04, 1.3],
+    [[-8,Y,4],[-10,Y,4],THEME.accent, 0.04, 1.4],
+    [[4,Y,6],[4,Y,8],   THEME.accent, 0.04, 1.5],
+    [[0,Y,-6],[0,Y,-9], THEME.accent, 0.04, 1.6],
+    // Cross-connects
+    [[8,Y,4],[8,Y,8],   THEME.accent, 0.035, 1.7],
+    [[-8,Y,4],[-8,Y,8], THEME.accent, 0.035, 1.8],
+    [[4,Y,6],[8,Y,6],   THEME.accent, 0.035, 1.9],
+    [[-4,Y,6],[-8,Y,6], THEME.accent, 0.035, 2.0],
+    // Diagonals (45-degree PCB routing)
+    [[3,Y,0],[5,Y,2],   THEME.accent, 0.03, 2.1],
+    [[-3,Y,0],[-5,Y,2], THEME.accent, 0.03, 2.2],
+    [[3,Y,0],[5,Y,-2],  THEME.accent, 0.03, 2.3],
+    [[-3,Y,0],[-5,Y,-2],THEME.accent, 0.03, 2.4],
+    // Far field traces (dimmed)
+    [[10,Y,0],[14,Y,0],  THEME.accent, 0.03, 2.5],
+    [[-10,Y,0],[-14,Y,0],THEME.accent, 0.03, 2.6],
+    [[0,Y,8],[0,Y,11],   THEME.accent, 0.03, 2.7],
+    [[0,Y,-9],[0,Y,-11], THEME.accent, 0.03, 2.8],
+    // Alt color traces (blue accent)
+    [[5,Y,0],[5,Y,-4],   THEME.accentAlt, 0.035, 0.5],
+    [[-5,Y,0],[-5,Y,-4], THEME.accentAlt, 0.035, 0.7],
+    [[5,Y,-4],[8,Y,-4],  THEME.accentAlt, 0.035, 0.9],
+    [[-5,Y,-4],[-8,Y,-4],THEME.accentAlt, 0.035, 1.1],
+    // Peripheral small traces
+    [[10,Y,4],[14,Y,4],  '#00aaff', 0.03, 3.0],
+    [[-10,Y,4],[-14,Y,4],'#00aaff', 0.03, 3.1],
+    [[4,Y,8],[4,Y,11],   '#00aaff', 0.03, 3.2],
+    [[-4,Y,8],[-4,Y,11], '#00aaff', 0.03, 3.3],
+  ];
 
   // Energy pulse paths
-  const pulsePaths = useMemo(() => [
-    [[0,0,0],[3,0,0],[6,0,0],[6,0,3],[8,0,3]],
-    [[0,0,0],[-3,0,0],[-6,0,0],[-6,0,-3],[-8,0,-3]],
-    [[0,0,0],[0,0,3],[0,0,6],[3,0,6],[3,0,8]],
-    [[0,0,0],[0,0,-3],[0,0,-6],[-3,0,-6],[-3,0,-8]],
-    [[0,0,0],[3,0,0],[6,0,0],[6,0,-3],[8,0,-3]],
-  ], []);
+  const pulses = [
+    { path:[[0,0.03,0],[4,0.03,0],[8,0.03,0],[8,0.03,4],[10,0.03,4]], color: THEME.accent,    speed: 1.4 },
+    { path:[[0,0.03,0],[-4,0.03,0],[-8,0.03,0],[-8,0.03,4],[-10,0.03,4]], color: THEME.accent, speed: 1.1 },
+    { path:[[0,0.03,0],[0,0.03,3],[0,0.03,6],[3,0.03,6],[4,0.03,8]], color: THEME.accentAlt,  speed: 1.3 },
+    { path:[[0,0.03,0],[0,0.03,-3],[0,0.03,-6],[0,0.03,-9]], color: THEME.accent,             speed: 1.6 },
+    { path:[[0,0.03,0],[3,0.03,0],[5,0.03,2],[5,0.03,-4],[8,0.03,-4]], color: '#00aaff',      speed: 0.9 },
+    { path:[[0,0.03,0],[-3,0.03,0],[-5,0.03,2],[-5,0.03,-4],[-8,0.03,-4]], color: '#00aaff', speed: 1.0 },
+    { path:[[0,0.03,0],[4,0.03,0],[8,0.03,0],[8,0.03,-4],[8,0.03,-8]], color: THEME.warning,  speed: 0.8 },
+    { path:[[0,0.03,0],[-4,0.03,0],[-8,0.03,0],[-8,0.03,4],[-8,0.03,8]], color: THEME.warning, speed: 1.2 },
+  ];
 
   return (
-    <group position={[0, -0.48, 0]}>
+    <group>
       {traces.map((t, i) => (
-        <TraceSegment key={i} {...t} active={active} />
-      ))}
-      {active && pulsePaths.map((path, i) => (
-        <EnergyPulse
+        <TraceSegment
           key={i}
-          path={path.map(([x, y, z]) => [x, 0.02, z])}
-          speed={0.8 + i * 0.15}
-          color={i % 2 === 0 ? THEME.accent : THEME.accentAlt}
+          start={t[0]} end={t[1]}
+          color={t[2]} width={t[3]} delay={t[4]}
+          dimmed={t[4] > 2.4}
+          active={active}
         />
       ))}
+      {active && pulses.map((p, i) => (
+        <Pulse key={i} path={p.path} color={p.color} speed={p.speed} />
+      ))}
     </group>
   );
 }
 
-// Microchip block component
-export function Chip({ position, size = [1, 0.18, 0.7], color = '#1a2a1a', label }) {
+// ─── MICROCHIP ────────────────────────────────────────────────
+export function Chip({ position, rotation = [0,0,0], size = [1, 0.18, 0.7], color = '#111a11', label }) {
+  const pinCount = Math.floor(size[0] / 0.18);
   return (
-    <group position={position}>
+    <group position={position} rotation={rotation}>
+      {/* Body */}
       <mesh castShadow>
         <boxGeometry args={size} />
-        <meshStandardMaterial color={color} roughness={0.3} metalness={0.7} />
+        <meshStandardMaterial color={color} roughness={0.25} metalness={0.8} />
       </mesh>
-      {/* Pin rows */}
-      {[-1, 1].map((side) =>
-        Array.from({ length: 6 }).map((_, i) => (
-          <mesh
-            key={`${side}-${i}`}
-            position={[
-              (i - 2.5) * (size[0] / 6),
-              -size[1] / 2,
-              (side * size[2]) / 2 - side * 0.04,
-            ]}
-          >
-            <boxGeometry args={[0.04, 0.06, 0.08]} />
-            <meshStandardMaterial color="#b87333" metalness={0.9} roughness={0.1} />
-          </mesh>
-        ))
-      )}
+      {/* Pin mark dot */}
+      <mesh position={[-size[0]/2 + 0.18, size[1]/2 + 0.001, -size[2]/2 + 0.18]}>
+        <circleGeometry args={[0.07, 8]} />
+        <meshStandardMaterial color="#888" />
+      </mesh>
+      {/* Pins — both sides */}
+      {[-1,1].map(side => Array.from({length: pinCount}).map((_, i) => (
+        <mesh
+          key={`${side}-${i}`}
+          position={[
+            (i - (pinCount-1)/2) * (size[0] / pinCount),
+            -size[1]/2 + 0.02,
+            side * (size[2]/2 + 0.04),
+          ]}
+        >
+          <boxGeometry args={[0.055, 0.06, 0.1]} />
+          <meshStandardMaterial color="#d4a843" metalness={0.98} roughness={0.05} />
+        </mesh>
+      )))}
     </group>
   );
 }
 
-// Capacitor cylinder
+// ─── CAPACITOR ───────────────────────────────────────────────
 export function Capacitor({ position, height = 0.5, radius = 0.12 }) {
   return (
     <group position={position}>
       <mesh castShadow>
         <cylinderGeometry args={[radius, radius, height, 12]} />
-        <meshStandardMaterial color="#1a3a5a" roughness={0.4} metalness={0.6} />
+        <meshStandardMaterial color="#1a3a5a" roughness={0.35} metalness={0.7} />
       </mesh>
-      {/* Top stripe */}
-      <mesh position={[0, height / 2 - 0.04, 0]}>
-        <cylinderGeometry args={[radius + 0.005, radius + 0.005, 0.08, 12]} />
-        <meshStandardMaterial color="#aaaaaa" roughness={0.2} metalness={0.8} />
+      <mesh position={[0, height/2 - 0.05, 0]}>
+        <cylinderGeometry args={[radius+0.004, radius+0.004, 0.1, 12]} />
+        <meshStandardMaterial color="#aaa" roughness={0.15} metalness={0.9} />
+      </mesh>
+      {/* Polarity stripe */}
+      <mesh position={[-radius+0.01, 0, 0]} rotation-z={Math.PI/2}>
+        <planeGeometry args={[height*0.7, 0.06]} />
+        <meshStandardMaterial color="#dddddd" />
       </mesh>
     </group>
   );
 }
 
-// LED indicator dot
-export function LED({ position, color = '#00ff44', on = true, blinkSpeed = 0 }) {
-  const meshRef = useRef();
+// ─── RESISTOR ────────────────────────────────────────────────
+export function Resistor({ position, rotation = [0, 0, 0] }) {
+  const bands = ['#ff6600','#000000','#ff0000','#ffd700'];
+  return (
+    <group position={position} rotation={rotation}>
+      <mesh castShadow>
+        <cylinderGeometry args={[0.06, 0.06, 0.35, 8]} rotation-z={Math.PI/2} />
+        <meshStandardMaterial color="#d4c49a" roughness={0.8} />
+      </mesh>
+      {bands.map((c, i) => (
+        <mesh key={i} position={[(i - 1.5) * 0.065, 0, 0]} rotation-z={Math.PI/2}>
+          <cylinderGeometry args={[0.063, 0.063, 0.04, 8]} />
+          <meshStandardMaterial color={c} roughness={0.6} />
+        </mesh>
+      ))}
+      {/* Leads */}
+      {[-1,1].map(s => (
+        <mesh key={s} position={[s * 0.22, 0, 0]} rotation-z={Math.PI/2}>
+          <cylinderGeometry args={[0.015, 0.015, 0.1, 6]} />
+          <meshStandardMaterial color="#d4a843" metalness={0.98} roughness={0.05} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+// ─── LED ─────────────────────────────────────────────────────
+export function LED({ position, color = '#00ff44', on = true, blinkSpeed = 0, size = 0.07 }) {
+  const ref = useRef();
   const offset = useMemo(() => Math.random() * Math.PI * 2, []);
 
   useFrame(({ clock }) => {
-    if (!meshRef.current) return;
+    if (!ref.current) return;
     const t = clock.getElapsedTime();
-    const blink = blinkSpeed > 0 ? (Math.sin(t * blinkSpeed + offset) > 0 ? 1 : 0.1) : 1;
-    meshRef.current.material.emissiveIntensity = on ? blink * 3 : 0;
+    const blink = blinkSpeed > 0 ? (Math.sin(t * blinkSpeed + offset) > 0 ? 1 : 0.05) : 1;
+    ref.current.material.emissiveIntensity = on ? blink * 5 : 0;
   });
 
   return (
-    <mesh ref={meshRef} position={position}>
-      <sphereGeometry args={[0.06, 8, 8]} />
+    <mesh ref={ref} position={position}>
+      <sphereGeometry args={[size, 10, 10]} />
       <meshStandardMaterial
-        color={on ? color : '#333'}
+        color={on ? color : '#222'}
         emissive={color}
-        emissiveIntensity={on ? 3 : 0}
+        emissiveIntensity={on ? 5 : 0}
         toneMapped={false}
       />
     </mesh>
