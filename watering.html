@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="project-pages.css">
   <link rel="stylesheet" href="watering-page.css">
   <link rel="modulepreload" href="assets/three.module.min.js">
-  <script type="module" src="watering-page.js"></script>
+  <script type="module" src="watering-page.js?v=2"></script>
 </head>
 <body class="case-page watering-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,17 +35,17 @@
         <div class="demo-viewport" id="water-scene" role="img" aria-label="Illustrative 3D watering system with a potted plant, soil-moisture probe, Arduino-style board, water reservoir, and tubing.">
           <div class="water-static-scene" id="water-fallback"><svg viewBox="0 0 720 470" role="img" aria-label="Watering system diagram: soil sensor to Arduino control to watering tube"><defs><linearGradient id="pot-color" x2="1" y2="1"><stop stop-color="#b97e5c"/><stop offset="1" stop-color="#754733"/></linearGradient></defs><path d="M55 392h610" stroke="#6d7764"/><path d="M398 240v-76c0-38-187-36-187 0v82" fill="none" stroke="#9aab98" stroke-width="8"/><rect x="146" y="270" width="137" height="85" rx="8" fill="#375e56" stroke="#8da48c"/><rect x="182" y="283" width="60" height="38" fill="#15261f"/><path d="M276 300h47v-62h57" fill="none" stroke="#d8b17b" stroke-width="3"/><path d="M352 255h174l-23 124H375Z" fill="url(#pot-color)"/><ellipse cx="439" cy="255" rx="87" ry="23" fill="#402d24" stroke="#c58a65" stroke-width="8"/><path d="M440 255V120m0 64c-75-3-78-63-78-63s79-5 78 63Zm0-29c0-65 72-67 72-67s-1 65-72 67Z" fill="#536e42" stroke="#81956e" stroke-width="3"/><path d="M389 227v57m10-57v57" stroke="#b8b399" stroke-width="5"/><rect x="567" y="264" width="69" height="110" rx="4" fill="#649e9d" fill-opacity=".15" stroke="#9baaa1"/><path d="M572 308h59v61h-59Z" fill="#639d9e" fill-opacity=".35"/><path d="M604 266V179c0-28-110-28-110 0v65" fill="none" stroke="#65817a" stroke-width="7"/><g fill="#a9b7a4" font-family="monospace" font-size="14"><text x="150" y="421">ARDUINO</text><text x="364" y="421">SOIL + PROBE</text><text x="559" y="421">WATER</text></g></svg></div>
         </div>
-        <div class="demo-controls water-scenario-buttons"><button class="demo-button" type="button" data-water-scenario="dry">Dry soil <span aria-hidden="true">↘</span></button><button class="demo-button" type="button" data-water-scenario="wet">Wet soil <span aria-hidden="true">↗</span></button></div>
+        <div class="demo-controls water-scenario-buttons"><button disabled class="demo-button" type="button" data-water-scenario="dry">Dry soil <span aria-hidden="true">↘</span></button><button disabled class="demo-button" type="button" data-water-scenario="wet">Wet soil <span aria-hidden="true">↗</span></button></div>
         <p class="demo-instruction water-drag-hint">DRAG TO LOOK AROUND · CHOOSE A SOIL SCENARIO</p>
         <p class="demo-caption">Illustrative reconstruction. Use the controls to explore the sensor → decision → watering loop.</p>
       </div>
       <div class="demo-panel">
         <p class="case-kicker">TRY IT YOURSELF</p><h2 id="water-demo-title">Make the soil dry.</h2><p>Set the soil moisture. Watch the controller water dry soil, then switch off automatically.</p>
-        <div class="water-moisture-control"><label for="water-moisture">Soil moisture <output id="water-moisture-value" for="water-moisture">42%</output></label><input id="water-moisture" type="range" min="0" max="100" value="42" step="1" aria-describedby="water-slider-help"><div class="water-slider-extremes" aria-hidden="true"><span>Dry</span><span>Wet</span></div><p class="sr-only" id="water-slider-help">Set a simulated moisture level. Watering starts below 32 percent and stops at 55 percent.</p></div>
+        <div class="water-moisture-control"><label for="water-moisture">Soil moisture <output id="water-moisture-value" for="water-moisture">42%</output></label><input id="water-moisture" disabled type="range" min="0" max="100" value="42" step="1" aria-describedby="water-slider-help"><div class="water-slider-extremes" aria-hidden="true"><span>Dry</span><span>Wet</span></div><p class="sr-only" id="water-slider-help">Set a simulated moisture level. Watering starts below 32 percent and stops at 55 percent.</p></div>
         <div class="demo-readouts"><div class="demo-reading"><span>CONTROLLER</span><output id="water-decision">Monitoring</output></div><div class="demo-reading"><span>WATERING</span><output id="water-pump-state">Off</output></div></div>
         <ol class="water-loop" aria-label="The watering control loop"><li data-water-step="sensor" class="is-active"><span>01</span> Read the soil</li><li data-water-step="decision"><span>02</span> Decide whether to water</li><li data-water-step="response"><span>03</span> Water, then read again</li></ol>
         <p class="demo-status" id="water-status" role="status">Ready. Try the dry-soil scenario.</p>
-        <div class="demo-controls"><button class="demo-button" type="button" id="water-pause" aria-pressed="false">Pause demo</button><button class="demo-button" type="button" id="water-reset">Reset</button></div>
+        <div class="demo-controls"><button disabled class="demo-button" type="button" id="water-pause" aria-pressed="false">Pause demo</button><button disabled class="demo-button" type="button" id="water-reset">Reset</button></div>
       </div>
     </section>
 

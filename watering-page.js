@@ -20,6 +20,7 @@ try{
   document.querySelectorAll('[data-water-scenario]').forEach(button=>button.addEventListener('click',()=>{demo.setPaused(false);demo.setMoisture(button.dataset.waterScenario==='dry'?18:80);}));
   pauseButton.addEventListener('click',()=>demo.setPaused(!demo.getState().paused));
   $('#water-reset').addEventListener('click',()=>demo.reset());
+  document.querySelectorAll('#demo button, #demo input').forEach(control=>control.disabled=false);
   window.addEventListener('pagehide',()=>demo.setSuspended(true));window.addEventListener('pageshow',()=>demo.setSuspended(false));
 }catch(error){
   $('#water-status').textContent='The interactive study is unavailable in this browser. The system diagram and project explanation remain available.';
