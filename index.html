@@ -1,323 +1,212 @@
-<!DOCTYPE html>
-<html>
-
-  <head>
-    <title>Sulav Badal</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="icon" href="logo1.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700&family=Orbitron:wght@900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Average+Sans&family=Dosis&family=Orbitron:wght@900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Average+Sans&family=Dosis&family=Orbitron:wght@900&family=Poppins:ital,wght@1,200&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Dosis&family=Orbitron:wght@900&display=swap" rel="stylesheet">
-  </head>
-
-  <body onload="hideLoadingScreen()">
-
-    <div id="hamburger-icon">&#9776;</div>
-
-    <!-- Navigation menu -->
-    <nav id="navigation-menu">
-      <ul>
-        <li><a href="#firstpage">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#experiences">Experience</a></li>
-        <li><a href="resumesulav.pdf">Portfolio</a></li>
-      </ul>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://www.sulavbadal.com.np/">
+  <meta property="og:url" content="https://www.sulavbadal.com.np/">
+  <meta name="theme-color" content="#151c19">
+  <meta name="description" content="Sulav Badal — electrical engineering student at UNT, building embedded systems and robots. Explore an interactive 3D workbench and the projects behind it.">
+  <meta property="og:title" content="Sulav Badal — Code meets the physical world">
+  <meta property="og:description" content="Embedded systems. Robotics. A hands-on electrical engineering portfolio.">
+  <meta property="og:image" content="https://www.sulavbadal.com.np/assets/bench-editorial.webp">
+  <title>Sulav Badal — Code meets the physical world</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='16' fill='%23151c19'/%3E%3Cpath d='M19 26h30v14H31v14h30M19 20v12M61 48v12' fill='none' stroke='%23efb185' stroke-width='7'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/space-grotesk-500.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="modulepreload" href="assets/three.module.min.js">
+  <link rel="modulepreload" href="power-intro.js">
+  <style>.power-gate{display:none}html.power-entering{overflow:hidden}html.power-entering .power-gate{display:flex;position:fixed;inset:0;z-index:200;background:#060b09}html.power-entering .header,html.power-entering main,html.power-entering footer{visibility:hidden}</style>
+  <script>
+    (()=>{try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('sb-power-on-v2')&&!location.hash){document.documentElement.classList.add('power-entering');document.documentElement.dataset.powerIntro='pending';setTimeout(()=>{if(document.documentElement.dataset.powerIntro==='pending'){document.documentElement.classList.remove('power-entering');document.documentElement.dataset.powerIntro='fallback';document.querySelectorAll('[data-intro-inert]').forEach(e=>{e.inert=false;e.removeAttribute('data-intro-inert')})}},4700)}}catch{}})();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="narrative.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body class="vision-active">
+  <div class="power-gate" id="power-gate" role="dialog" aria-modal="true" aria-label="Electrical power-on introduction">
+    <div id="power-scene" class="power-scene" aria-hidden="true"></div>
+    <div class="power-identity"><span class="power-mark" aria-hidden="true">⌁</span><span>SULAV BADAL<small>ELECTRICAL ENGINEERING</small></span></div>
+    <button class="power-skip" id="power-skip" type="button">Skip intro <span aria-hidden="true">×</span></button>
+    <div class="power-stage"><span class="power-stage-line" aria-hidden="true"></span><span id="power-stage-label" aria-live="off">ASSEMBLING</span></div>
+    <span class="power-signature">CIRCUITS. CODE. CURIOSITY.</span>
+  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <a href="#" class="brand" aria-label="Sulav Badal home">
+      <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M7 12h21v9H14v9h21M7 7v10M35 25v10"/></svg>
+      <span>SULAV BADAL<span class="brand-sub">ELECTRICAL ENGINEERING</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <button class="sound-toggle" type="button" data-sound-toggle aria-pressed="false" aria-label="Enable workshop sound" title="Workshop sound · M"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 8h4l5-4v14l-5-4H3Z"/><path class="sound-waves" d="M15 7a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-slash" d="m15 8 5 6m0-6-5 6"/></svg><span class="sound-label">Sound off</span></button><button type="button" id="replay-intro" class="intro-replay" aria-label="Replay the power-on entrance"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v7M5 5a7 7 0 1 0 10 0"/></svg><span>Power on</span></button><a href="#work">The work</a><a href="#story">The person</a><a class="nav-contact" href="#contact">Let’s connect <span aria-hidden="true">+</span></a>
     </nav>
+  </header>
 
-    <div id="loading-screen">
-      <img src="loading2.gif" alt="Loading...">
-    </div>
-    <header>
-      <div id="firstpage">
-        <div class="logo">
-          <img src="logo2.png" alt="Logo">
-          <nav class="navbar">
-            <ul>
-              <li><a href="#firstpage">Home</a></li>
-              <li><a href="#about">About</a></li>
-              <li><a href="#experiences">Experience</a></li>
-              <li><a href="resumesulav.pdf">Portfolio</a></li>
-            </ul>
-          </nav>
-        </div>
-        <div class="sticky-nav">
-          <ul>
-            <li><a href="#firstpage">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#experiences">Experience</a></li>
-            <li><a href="resumesulav.pdf">Portfolio</a></li>
-          </ul>
-        </div>
-
-
-        <div class="name">
-          <h1>Hello, I'm Sulav Badal <br><span style="color: #5e1914;">A code wizard.</span></h1>
-          <p class="text">FrontEnd Developer, UI/UX.</p>
-        </div>
-        <div class="wrapper">
-          <div class="button">
-            <a class="linking" href="https://www.facebook.com/sulav.badal/">
-              <div class="icon">
-                <i class="fab fa-facebook-f"></i>
-              </div>
-              <span>Facebook</span>
-            </a>
-          </div>
-
-          <div class="button">
-            <a class="linking" href="https://www.instagram.com/sulav.badal/">
-              <div class="icon">
-
-                <i class="fab fa-instagram"></i>
-
-              </div>
-              <span>Instagram</span>
-            </a>
-          </div>
-
-          <div class="button">
-            <a class="linking" href="https://www.linkedin.com/in/sulav-badal-553792199/">
-              <div class="icon">
-                <i class="fab fa-linkedin"></i>
-              </div>
-              <span>Linkedin</span>
-            </a>
-          </div>
-          <div class="button">
-            <a class="linking" href="https://twitter.com/BadalSulav">
-              <div class="icon">
-                <i class="fab fa-twitter"></i>
-              </div>
-              <span>Twitter</span>
-            </a>
-          </div>
-          <div class="button">
-            <a href="https://wa.me/18323106898">
-              <div class="icon">
-                <i class="fab fa-whatsapp"></i>
-              </div>
-              <span>Whatsapp</span>
-            </a>
-          </div>
-
-          <div class="button">
-            <a href="mailto:badalsulav1@gmail.com">
-              <div class="icon">
-                <ion-icon name="mail-outline"></ion-icon>
-              </div>
-              <span>Gmail</span>
-            </a>
-          </div>
-        </div>
-    </header>
-    <video autoplay muted loop id="bg-video">
-      <source src="bgvideo.mp4" type="video/mp4">
-    </video>
-    </div>
-    <div id="about">
-      <h1 class="abouth1">-About Me-</h1>
-      <div class="information">
-        <p>As a recent high school graduate, I have already proven myself as a driven and determined individual with a passion for excellence. With my exceptional multitasking abilities and ability to handle stress, I am able to tackle any challenge that comes my way. My unrelenting work ethic and dedication to my craft have allowed me to excel in my freelancing endeavors, and I am always eager to take on new challenges. I am a natural leader who can inspire those around me to greatness, and I am confident that my unique combination of skills and experiences make me the perfect candidate for any opportunity. I am ready to take on the world and leave my mark on everything I do.</p>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow availability"><span></span> OPEN FOR SUMMER 2027 INTERNSHIPS</p>
+        <h1 id="hero-title">Code meets<br>the <em>physical</em><br>world.</h1>
+        <p class="hero-description">I’m Sulav. I design, wire, and program things that sense, respond, and move.</p>
+        <p class="hero-focus">Electrical engineering student at UNT.<br>Embedded systems · Robotics · Hardware prototyping.</p>
+        <div class="hero-actions"><a class="button button-light" href="#project-experience">Follow a build <span aria-hidden="true">+</span></a><a class="text-link resume-link" href="assets/sulav-badal-resume.pdf" download>Grab my résumé <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg></a></div>
+        <div class="hero-location"><span class="crosshair" aria-hidden="true">+</span> DENTON, TEXAS <span class="location-separator">/</span> BUILT ON CURIOSITY</div>
       </div>
-
-      <div class="photo">
-        <img src="about.png" alt="Your Photo">
+      <div class="bench" id="bench">
+        <div class="bench-topline"><span class="eyebrow">THE SIGNAL BENCH</span><button id="vision-toggle" class="vision-toggle" type="button" data-vision-toggle aria-pressed="true"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 11s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6Z"/><circle cx="11" cy="11" r="2.6"/><path d="M11 1v2M11 19v2M1 11h2M19 11h2"/></svg><span>Engineering vision</span></button></div>
+        <div class="scene-wrap">
+          <div id="scene" role="img" aria-label="Interactive 3D electronics workbench with a breadboard, ESP32, servo, and ultrasonic sensor. Drag to rotate; use the accessible controls below to explore."><img class="scene-fallback" src="assets/bench-editorial.webp" alt="Conceptual image of a breadboard and real insulated wires on an electronics bench"><div id="engineering-overlay" class="engineering-overlay" aria-hidden="true"></div></div><img class="bench-poster" src="assets/bench-editorial.webp" alt="" aria-hidden="true">
+          <div class="scene-caption"><span class="mini-cross" aria-hidden="true">+</span><span id="component-caption">ESP32 / THE BRAIN</span></div>
+          <span class="scene-drag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a9 9 0 0 1 15-3m1-3v5h-5M20 15a9 9 0 0 1-15 3m-1 3v-5h5"/></svg> DRAG TO LOOK AROUND</span>
+          <div class="scene-tools">
+            <button id="enter-lab" class="tool-button" type="button"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/></svg><span>Enter the lab</span></button>
+            <button id="explode" class="tool-button" type="button" aria-pressed="false" title="Separate the components"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m3 7 8-4 8 4-8 4-8-4Zm0 5 8 4 8-4M3 17l8 4 8-4"/></svg><span>Explode view</span></button>
+            <button id="reset-view" class="tool-button icon-button" type="button" title="Reset the 3D view" aria-label="Reset 3D view"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 7a8 8 0 1 1-1 8M3 3v6h6"/></svg></button>
+          </div>
+          <p id="scene-status" class="sr-only" role="status">Loading the 3D workbench.</p>
+        </div>
+        <div class="bench-console">
+          <div class="bench-tabs" role="group" aria-label="Explore a workbench component">
+            <button type="button" class="bench-tab active" data-mode="embedded" aria-pressed="true"><span class="tab-symbol">⌘</span> Embedded</button>
+            <button type="button" class="bench-tab" data-mode="robotics" aria-pressed="false"><span class="tab-symbol">◎</span> Motion</button>
+            <button type="button" class="bench-tab" data-mode="sensing" aria-pressed="false"><span class="tab-symbol">≋</span> Sensing</button>
+          </div>
+          <div class="console-bottom"><div class="scope"><canvas id="scope" aria-label="Illustrative signal waveform"></canvas><span>SIMULATED SIGNAL</span></div><div class="component-info" aria-live="polite"><span class="eyebrow" id="component-label">FIRMWARE → HARDWARE</span><p id="component-description">Code becomes action.</p></div><button id="power" type="button" aria-pressed="true" class="power-button"><span class="power-light"></span><span>POWER</span></button></div>
+          <div class="signal-input"><label for="signal-control" id="signal-label">LED heartbeat</label><input id="signal-control" type="range" min="0" max="100" step="1" value="50" aria-describedby="signal-help"><output for="signal-control" id="signal-value">2.25 Hz</output><span id="signal-help" class="sr-only">Adjust the illustrative input to change the 3D component and simulated signal. This is a browser simulation.</span></div>
+        </div>
+        <details class="vision-notes" id="vision-notes"><summary class="vision-notes-top"><span>ILLUSTRATIVE FIRMWARE</span><span id="vision-path">INPUT / COMPUTE / OUTPUT</span></summary><pre><code id="vision-code"></code></pre><p>Signal paths and code sketches explain this interactive hardware study.</p></details>
       </div>
-      <h1 class="edu">Education
-      </h1>
+    </section>
 
-      <div class="line2"></div>
-      <div class="list-education">
-        <ul class="checklist">
-          <li>
-            <span style="font-weight: 900;font-size: 23px;
-                    font-family: 'Dosis', sans-serif;"> Kanjirowa National Secondary School</span><br><br>
-            <span style="font-weight: 600;font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-                    font-size: 16px;"> 2014-2020</span> <br>
-            School Leaving Exam (SEE) : GPA 3.70<br>
-            Extracurricular Activities : Robotics, Table tennis, Music.<br><br>
-            <span style="font-weight: 600;font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-                    font-size: 16px;"> 2020-2022</span> <br>
-            Major : Science [Physics, Math, Chemistry, Computer]
-            School Leaving Certificate (SLC) : GPA 3.14<br>
+    <div class="discipline-strip" aria-label="Technical focus"><span>FIRMWARE</span><i>+</i><span>CIRCUITS</span><i>+</i><span>SENSORS</span><i>+</i><span>MECHANICAL DESIGN</span><i>=</i><strong>SOMETHING REAL.</strong></div>
 
-          </li>
-        </ul>
+    <section class="project-experience" id="project-experience" aria-labelledby="project-journey-title">
+      <span id="project-walk" class="project-anchor" aria-hidden="true"></span><span id="project-controller" class="project-anchor" aria-hidden="true"></span><span id="project-driver" class="project-anchor" aria-hidden="true"></span><span id="project-actuator" class="project-anchor" aria-hidden="true"></span><span id="project-reveal" class="project-anchor" aria-hidden="true"></span>
+      <div class="project-stage" id="project-stage">
+        <div class="project-stage-title"><p class="eyebrow">FROM MY BENCH</p><h2 id="project-journey-title">HexaBot, from the joints up.</h2></div>
+        <img class="project-poster" src="assets/hexabot-study.svg" alt="" aria-hidden="true" loading="lazy">
+        <div class="project-canvas" id="project-canvas" role="img" aria-label="Illustrative reconstruction of my HexaBot project. Scroll to walk the six-legged robot, then move the camera into its ESP32, dual PWM boards, and servo joints."></div>
+        <figure class="project-evidence" id="project-evidence" aria-hidden="true" inert>
+          <img class="evidence-photo evidence-assembly" src="assets/hexabot-assembly.jpg" alt="My physical HexaBot during an earlier supported assembly stage, with exposed servo wiring" loading="lazy" width="1800" height="1350">
+          <img class="evidence-photo evidence-joint" src="assets/hexabot-joint-detail.jpg" alt="My hand holding a printed HexaBot bracket, servo, pivot and cable routing during assembly" loading="lazy" width="1350" height="1800" hidden>
+          <figcaption><span>MY PHYSICAL BUILD · EARLIER ASSEMBLY STAGE</span><div class="evidence-choices"><button type="button" data-evidence="assembly" aria-pressed="true">Assembly</button><button type="button" data-evidence="joint" aria-pressed="false">Joint detail</button></div></figcaption>
+        </figure>
+        <div class="project-shade" aria-hidden="true"></div>
+        <div class="project-copy">
+          <article class="project-beat" data-project-phase="walk"><p class="eyebrow">DESIGNED. PRINTED. WIRED.</p><h3>A build that<br><em>moves.</em></h3><p>Twenty-four custom PLA parts.<br>Six legs. Eighteen calibrated joints.</p><span class="project-detail">Earlier revisions walked, turned, and sidestepped.<br>Current work: paired gait and a V2 redesign.</span></article>
+          <article class="project-beat" data-project-phase="controller" hidden><p class="eyebrow">INSIDE MY BUILD / ESP32</p><h3>Where the<br><em>gait begins.</em></h3><p>My ESP32 sends commands over I²C.<br>GPIO 21 and 22 connect the controller to the servo boards.</p></article>
+          <article class="project-beat" data-project-phase="driver" hidden><p class="eyebrow">TWO PCA9685 BOARDS</p><h3>One command.<br><em>Eighteen joints.</em></h3><p>I wired eighteen MG90S servos through two PWM controllers, at addresses 0x40 and 0x60.</p><span class="project-detail">50 Hz PWM · UBEC-regulated 5 V servo rail</span></article>
+          <article class="project-beat" data-project-phase="actuator" hidden><p class="eyebrow">THREE DEGREES OF FREEDOM / EACH LEG</p><h3>Built at<br><em>every joint.</em></h3><p>Custom printed links, soldered wiring, and individual servo calibration.</p><button class="project-story-link" type="button" data-project="hexabot">My build notes <span aria-hidden="true">+</span></button></article>
+          <article class="project-beat" data-project-phase="reveal" hidden><p class="eyebrow">THE PHYSICAL BUILD</p><h3>From the model.<br><em>To my bench.</em></h3><p>The printed brackets, servo wiring, and assembly behind the reconstruction.</p><span class="project-detail">Original project photographs. Earlier build stages.</span><a class="project-story-link" href="https://github.com/sulav-badal/Hexapod" target="_blank" rel="noopener noreferrer">Explore the project <span aria-hidden="true">+</span></a></article>
+        </div>
+        <div class="project-footer"><span>SCROLL TO WALK. KEEP GOING TO LOOK CLOSER.</span><nav aria-label="HexaBot camera views"><a href="#project-walk" data-project-link="walk" aria-current="step">Walk</a><a href="#project-controller" data-project-link="controller">ESP32</a><a href="#project-driver" data-project-link="driver">Wiring</a><a href="#project-actuator" data-project-link="actuator">Joints</a><a href="#project-reveal" data-project-link="reveal">Build</a></nav></div>
+        <div class="project-progress" aria-hidden="true"><span id="project-progress-fill"></span></div>
+        <span class="project-visual-note">ILLUSTRATIVE RECONSTRUCTION · PROJECT DETAILS FROM MY RÉSUMÉ</span>
       </div>
-      <div class="about-image">
-        <img src="convocation.gif" alt="Loading...">
+    </section>
+
+    <section class="connection-experience" id="connection-experience" aria-labelledby="connection-title">
+      <span id="connect-joint" class="connection-anchor" aria-hidden="true"></span><span id="connect-flow" class="connection-anchor" aria-hidden="true"></span><span id="connect-current" class="connection-anchor" aria-hidden="true"></span>
+      <div class="connection-stage" id="connection-stage">
+        <img class="connection-poster" src="assets/connection-study.webp" alt="Conceptual macro study of exposed copper wire ends ready to be soldered" loading="lazy" width="1536" height="1024">
+        <div class="connection-canvas" id="connection-canvas" role="img" aria-label="A scroll-controlled soldering study. Two copper wire ends connect, a soldering iron completes the joint, and a visual signal travels along the wire into the project portfolio."></div>
+        <div class="connection-shade" aria-hidden="true"></div>
+        <div class="connection-landing connection-panel" data-connection-phase="ready">
+          <p class="eyebrow connection-discipline">ANOTHER MOMENT AT THE BENCH</p>
+          <h2 id="connection-title">Every joint<br><em>counts.</em></h2>
+          <p class="connection-introduction">The quiet work behind the movement.<br>Wire. Heat. Solder. Connect.</p>
+          <a class="connection-work-link" href="#connect-joint">Make the connection <span aria-hidden="true">+</span></a>
+        </div>
+        <article class="connection-beat connection-panel" data-connection-phase="contact" hidden><p class="eyebrow">THE HANDS-ON PART</p><h2>Make<br><em>contact.</em></h2><p>A steady hand.<br>Attention at the smallest scale.</p></article>
+        <article class="connection-beat connection-panel" data-connection-phase="flow" hidden><p class="eyebrow">SMALL DETAILS. REAL CONSEQUENCES.</p><h2>Build the<br><em>connection.</em></h2><p>The work happens<br>where things come together.</p></article>
+        <article class="connection-beat connection-panel" data-connection-phase="current" hidden><p class="eyebrow">THE CONNECTION CONTINUES</p><h2>Follow it<br><em>down.</em></h2><p>One wire, into the next chapter.</p><a class="connection-work-link" href="#work">Keep following <span aria-hidden="true">+</span></a></article>
+        <div class="connection-footer"><span class="connection-scroll-hint" id="connection-scroll-hint">SCROLL TO MAKE THE CONNECTION</span><span class="connection-phase-label" id="connection-phase-label">AN OPEN POSSIBILITY</span><a href="#work">Jump to the work <span aria-hidden="true">+</span></a></div>
+        <div class="connection-progress" aria-hidden="true"><span id="connection-progress-fill"></span></div>
+        <span class="connection-study-label">A SEPARATE WORKBENCH STUDY</span>
       </div>
-      <div id="experiences">
-        <div class="line1"></div>
-        <h1 class="experience">Experience</h1>
+    </section>
 
-        <div class="photo-experience">
-          <img src="international club.png" onclick="showInfo('internationalclub')" class="internationalclubphoto">
-          <div class="info" id="internationalclub-info">
-            <ul class="welist">
-              <li>Managed inventories and handled social media accounts.</li>
-              <li>Designed websites using Google Sites and created business cards for an international club.</li>
-              <li>Designed an ID card for NB Group Nepal using Adobe Illustrator.</li>
-              <li>Assisted a Korean family during their move to a new apartment as part of my role in the international club.</li>
-            </ul>
-          </div>
-          <h2 class="intname">
-            International Club
-          </h2>
-          <h4 class="intnamedetail">Jhamsikhel, Kathmandu 44600</h4>
-
-        </div>
-
-        <!-- For Zero Circular -->
-        <div class="photo-experience">
-          <img src="finalzerologo.png" onclick="showInfo('zerocircular')" class="weforchangephoto">
-          <div class="info" id="zerocircular-info">
-            <ul class="welist">
-              <li>Created diverse content for Zero Circular's Instagram using Canva and Photoshop.</li>
-              <li>Managed posts and details on Trello, developing an Instagram content planner.</li>
-              <li>Contributed to creating a brand guideline for Zero Circular for visual consistency.</li>
-              <li>Used Photoshop for content creation, including AI for picture extension and visualization.</li>
-              <li>Utilized Notion for effective communication and collaboration with colleagues.</li>
-              <li>Enhanced the company logo using Adobe Illustrator and created various file formats.</li>
-              <li>Compiled a potential client list and engaged in communication to generate leads.</li>
-              <li>Demonstrated proficiency in Canva, Trello, Photoshop, Illustrator, and Notion.</li>
-            </ul>
-          </div>
-          <h2 class="wename">
-            Zero Circular
-          </h2>
-          <h4 class="wenamedetail">Tripureshwor, Kathmandu 44600</h4>
-
-        </div>
-        <div class="project">
-          <h1 class="projects">My Projects</h1>
-          <button class="cantsayno"><a href="Random/propose.html">CAN'T SAY NO</a></button>
-          
-        </div>
-
-      <div class="skills">
-        <div class="blackline"></div>
-
-        <div class="main">
-          <h1>"Know about me more"</h1>
-          <h2>My Refrences</h2>
-          <div class="cards" id="c1">
-            <p>Anima Piya</p>
-          </div>
-          <div class="cards" id="c2">
-            <p>Samip Sigdel</p>
-          </div>
-          <div class="cards" id="c3">
-            <p>Adhish Gurung</p>
-          </div>
-          <div class="cards" id="c4">
-            <p>Dipika Badal</p>
-          </div>
-        </div>
+    <section class="work section-light" id="work" aria-labelledby="work-title">
+      <svg class="hanging-wire" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" fill="none" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="jacket" x1="48" y1="210" x2="115" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4f231e"/>
+      <stop offset=".26" stop-color="#84382d"/>
+      <stop offset=".53" stop-color="#a54f3c"/>
+      <stop offset=".8" stop-color="#83392d"/>
+      <stop offset="1" stop-color="#56241e"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="70" y1="540" x2="91" y2="607" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#75482a"/><stop offset=".35" stop-color="#c58a54"/>
+      <stop offset=".7" stop-color="#a26b40"/><stop offset="1" stop-color="#d4a171"/>
+    </linearGradient>
+    <filter id="shadow" x="-100%" y="-15%" width="300%" height="135%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <path id="cable" d="M72 -28C71 55 61 127 71 210C82 292 120 328 110 390C103 442 72 476 78 548"/>
+  </defs>
+  <path d="M72 -28C71 55 61 127 71 210C82 292 120 328 110 390C103 442 72 476 78 548" transform="translate(5 5)" stroke="#30281f" stroke-opacity=".15" stroke-width="16" vector-effect="non-scaling-stroke" filter="url(#shadow)"/>
+  <path d="M72 -28C71 55 61 127 71 210C82 292 120 328 110 390C103 442 72 476 78 548" stroke="#55251e" stroke-width="14" vector-effect="non-scaling-stroke"/>
+  <path d="M72 -28C71 55 61 127 71 210C82 292 120 328 110 390C103 442 72 476 78 548" stroke="url(#jacket)" stroke-width="12" vector-effect="non-scaling-stroke"/>
+  <path d="M72 -28C71 55 61 127 71 210C82 292 120 328 110 390C103 442 72 476 78 548" transform="translate(-1 0)" stroke="#b56b51" stroke-opacity=".18" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  <path d="M74 548C71 560 82 570 80 582L77 604M77 548C80 562 74 571 80 584L84 606M80 548C84 558 78 570 83 582L89 600M74 548C78 559 72 571 76 583L76 601M81 548C78 560 87 570 85 583L87 601M78 548C74 561 83 572 81 586L82 610M76 548C83 558 77 571 79 584L78 607" stroke="url(#copper)" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+  <path d="M71.5 547.5C75 546 81 546 84.5 547.5" stroke="#47251e" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <path d="M74.5 548C77 547.2 80 547.4 82 548.1" stroke="#b18055" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+</svg>
 
 
-        <div class="card">
-          <div class="header">My Skills</div>
-          <div class="body">
-            <div class="skill">
-              <div class="skill-name">HTML</div>
-              <div class="skill-level">
-                <div class="skill-percent" style="width: 90%"></div>
-              </div>
-              <div class="skill-percent-number">90%</div>
-            </div>
-
-            <div class="skill">
-              <div class="skill-name">Photoshop</div>
-              <div class="skill-level">
-                <div class="skill-percent" style="width: 65%"></div>
-              </div>
-              <div class="skill-percent-number">45%</div>
-            </div>
-
-            <div class="skill">
-              <div class="skill-name">CSS</div>
-              <div class="skill-level">
-                <div class="skill-percent" style="width: 80%"></div>
-              </div>
-              <div class="skill-percent-number">60%</div>
-            </div>
-
-            <div class="skill">
-              <div class="skill-name">SQL</div>
-              <div class="skill-level">
-                <div class="skill-percent" style="width: 80%"></div>
-              </div>
-              <div class="skill-percent-number">80%</div>
-            </div>
-
-            <div class="skill">
-              <div class="skill-name">JavaScript</div>
-              <div class="skill-level">
-                <div class="skill-percent" style="width: 75%"></div>
-              </div>
-              <div class="skill-percent-number">75%</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="camera1">
-          <img src="camera2.png" alt="camera">
-        </div>
-        <div class="camera2">
-          <img src="camera3.png" alt="camera">
-        </div>
-
-        <!-- <div class="circle" id="circle1"></div>
-            <div class="circle" id="circle2"></div>
-            <div class="circle" id="circle3"></div>
-            <div class="circle" id="circle4"></div> -->
-
-
+      <div class="section-heading"><div><p class="eyebrow">SELECTED BUILDS</p><h2 id="work-title">Different builds.<br><em>The same curiosity.</em></h2></div><div class="work-introduction"><p>Robotics, embedded systems, sensor-driven control, and software. The builds behind the curiosity.</p><button type="button" class="work-lab-link" data-open-lab>Open the engineering lab <span aria-hidden="true">+</span></button></div></div>
+      <div class="project-studies">
+        <article class="project-study">
+          <div class="small-project-art balance-art" aria-hidden="true"><div class="balance-orbit"></div><div class="balance-robot"><div class="balance-board"><span>IMU</span><i></i><i></i><i></i></div><div class="axle"></div><div class="wheel wheel-left"></div><div class="wheel wheel-right"></div></div><span class="art-label">SENSE. CORRECT. REPEAT.</span></div>
+          <div class="study-copy"><p class="eyebrow">FEEDBACK & CONTROL</p><h3>Finding balance.</h3><p class="study-name">Self-balancing robot · UNT</p><p>A two-wheel robot that uses IMU feedback to stay upright and correct itself in real time. Built from an Elegoo design.</p><div class="tags"><span>ARDUINO</span><span>MPU-6050</span><span>MOTOR CONTROL</span></div><button class="project-link" type="button" data-open-balance>Try to knock it over <span aria-hidden="true">+</span></button></div>
+        </article>
+        <article class="project-study">
+          <div class="small-project-art hexabot-art">          <svg class="hexabot-sketch" viewBox="0 0 640 440" role="img" aria-label="Stylized system sketch of an eighteen-servo hexapod, not a photograph of the built robot">
+            <defs><pattern id="draft-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" fill="none" stroke="#bec9ba" stroke-width=".5"/></pattern><filter id="sketch-shadow"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-opacity=".08"/></filter></defs>
+            <rect width="640" height="440" fill="url(#draft-grid)"/>
+            <g fill="none" stroke="#4e6354" stroke-width="1" opacity=".5"><circle cx="320" cy="220" r="165" stroke-dasharray="4 8"/><path d="M320 25v390M70 220h500" stroke-dasharray="3 9"/></g>
+            <g stroke="#324f3d" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#sketch-shadow)">
+              <path d="m272 170-73-53-66 36-40 55m171 11-85 7-52 62-15 33m162-54-47 74-68 20-12 45m224-236 73-53 66 36 40 55m-171 11 85 7 52 62 15 33m-162-54 47 74 68 20 12 45" stroke="#283f31" stroke-width="19"/>
+              <path d="m272 170-73-53-66 36-40 55m171 11-85 7-52 62-15 33m162-54-47 74-68 20-12 45m224-236 73-53 66 36 40 55m-171 11 85 7 52 62 15 33m-162-54 47 74 68 20 12 45" stroke="#7f9682" stroke-width="12"/>
+            </g>
+            <g fill="#c59669" stroke="#344e3b" stroke-width="3"><circle cx="199" cy="117" r="14"/><circle cx="133" cy="153" r="11"/><circle cx="179" cy="226" r="14"/><circle cx="127" cy="288" r="11"/><circle cx="227" cy="341" r="14"/><circle cx="159" cy="361" r="11"/><circle cx="441" cy="117" r="14"/><circle cx="507" cy="153" r="11"/><circle cx="461" cy="226" r="14"/><circle cx="513" cy="288" r="11"/><circle cx="413" cy="341" r="14"/><circle cx="481" cy="361" r="11"/></g>
+            <path d="m320 129 73 42v99l-73 42-73-42v-99Z" fill="#526f58" stroke="#2e4736" stroke-width="3"/>
+            <path d="m320 145 59 34v83l-59 34-59-34v-83Z" fill="none" stroke="#b5c3a5"/>
+            <g fill="#d6c69c"><circle cx="270" cy="184" r="4"/><circle cx="370" cy="184" r="4"/><circle cx="270" cy="258" r="4"/><circle cx="370" cy="258" r="4"/></g>
+            <rect x="295" y="185" width="50" height="69" rx="3" fill="#192c22" stroke="#c4c9b1"/><rect x="300" y="190" width="40" height="30" rx="2" fill="#abb5a8"/><path d="M307 233h26m-26 7h26m-26 7h26" stroke="#d3b976" stroke-width="2"/>
+            <g stroke="#b8794b" stroke-width="2" fill="none"><path d="M295 225h-18v-33h-13M345 225h18v-33h13M295 240h-18v20h-13M345 240h18v20h13"/></g>
+            <g font-family="monospace" fill="#3e5845" font-size="12"><text x="47" y="64">6 LEGS × 3 DOF</text><path d="M47 73h98l42 37" stroke="#758c78" fill="none"/><text x="466" y="381">18 MG90S SERVOS</text><path d="m468 367-11-29" stroke="#758c78"/></g>
+          </svg><span class="art-label">DESIGN. PRINT. WIRE. REPEAT.</span></div>
+          <div class="study-copy"><p class="eyebrow">EMBEDDED MOTION & FABRICATION</p><h3>From the joints up.</h3><p class="study-name">HexaBot · In development</p><p>A robot I designed and 3D-printed from scratch. Twenty-four custom parts, eighteen servos, and one ESP32 connecting it all.</p><div class="tags"><span>ESP32</span><span>I²C / PWM</span><span>3D PRINTING</span></div><button class="project-link" type="button" data-project="hexabot">Inside the build <span aria-hidden="true">+</span></button></div>
+        </article>
+        <article class="project-study">
+          <div class="small-project-art sensing-art" aria-hidden="true"><div class="sensor-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="moisture-probe"><span></span><i></i><i></i></div><span class="art-label">SOIL → SENSOR → DECISION</span></div>
+          <div class="study-copy"><p class="eyebrow">SENSING & AUTOMATION</p><h3>A little more aware.</h3><p class="study-name">Automatic watering system</p><p>An Arduino system that listens to soil-moisture sensors, waters plants when needed, and reports the readings.</p><div class="tags"><span>ARDUINO</span><span>SOIL MOISTURE</span><span>CONTROL LOGIC</span></div><button class="project-link" type="button" data-project="watering">Inside the sensing system <span aria-hidden="true">+</span></button></div>
+        </article>
       </div>
-      <footer class="lastfoot">
-        <div class="waves">
-          <div class="wave" id="wave1"></div>
-          <div class="wave" id="wave2"></div>
-          <!-- <div class="wave" id="wave3"></div>
-                <div class="wave" id="wave4"></div> -->
+      <div class="software-note"><span class="software-icon" aria-hidden="true">{ }</span><div><span class="eyebrow">ALSO ON MY BENCH</span><h3>Hardware curiosity. Software foundations.</h3><p>Meropaw is my Python pet-management application, built around normalized data models, appointments, and notifications.</p></div><button class="project-link" type="button" data-project="meropaw">Project notes <span aria-hidden="true">+</span></button></div>
+    </section>
 
-        </div>
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="story-image"><img src="assets/bench-editorial.webp" alt="Conceptual electronics workbench with an ESP32-style board, breadboard, measurement probe, and matte jumper wires" loading="lazy" width="1536" height="1024"><span class="image-caption">THE KIND OF MESS I LIKE. <small>CONCEPTUAL WORKBENCH IMAGE</small></span></div>
+      <div class="story-content"><p class="eyebrow">THE PERSON BEHIND THE PROTOTYPES</p><h2 id="story-title">It started with<br><em>“what if?”</em></h2><p class="story-lead">Before engineering classes, there were school robots in Nepal.</p><p>Line followers. A fire-detection car. A drone. A hydraulic arm. I kept coming back to the same feeling: making something with my hands, then watching it do something in the world.</p><p>Today, I’m studying electrical engineering at the University of North Texas. My favorite place is still where circuits, code, and a little persistence meet.</p><div class="journey"><div><span class="journey-point"></span><strong>Nepal</strong><span>WHERE THE CURIOSITY STARTED</span></div><div><span class="journey-point"></span><strong>Dallas College</strong><span>ASSOCIATE OF SCIENCE · 2026</span></div><div><span class="journey-point"></span><strong>University of North Texas</strong><span>B.S. ELECTRICAL ENGINEERING · EXPECTED 2029</span></div></div></div>
+    </section>
 
-        <ul class="social_icon">
-          <li><a href="https://www.facebook.com/sulav.badal/">
-              <ion-icon name="logo-facebook"></ion-icon>
-            </a></li>
-          <li><a href="https://www.linkedin.com/in/sulav-badal-553792199/">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a></li>
-          <li><a href="https://twitter.com/BadalSulav">
-              <ion-icon name="logo-twitter"></ion-icon>
-            </a></li>
-          <li><a href="mailto:badalsulav1@gmail.com">
-              <ion-icon name="mail-outline"></ion-icon>
-            </a></li>
-        </ul>
-        <ul class="menu">
-          <li><a href="#firstpage">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#experiences">Experience</a></li>
-          <li><a href="resumesulav.pdf">Portfolio</a></li>
-        </ul>
-        <span>&copy; Developed by Sulav Badal</span>
-      </footer>
+    <section class="toolbox" aria-labelledby="toolbox-title"><div class="section-heading"><div><p class="eyebrow">MY TOOLBOX</p><h2 id="toolbox-title">From the signal<br>to the system.</h2></div><p>I’ve worked hands-on with a wide range of sensors, actuators, and microcontrollers. What interests me is how they come together as a system.</p></div><div class="toolbox-grid"><div><span class="toolbox-glyph" aria-hidden="true">⌘</span><h3>Across the hardware</h3><p>Microcontrollers & sensor systems<br>Motor drivers & servo control<br>Wiring, interfacing & calibration</p></div><div><span class="toolbox-glyph" aria-hidden="true">{ }</span><h3>In the firmware</h3><p>C/C++ for Arduino & ESP32<br>I²C · PWM · Calibration<br>Python · Java · SQL · Git</p></div><div><span class="toolbox-glyph" aria-hidden="true">⊞</span><h3>At the workbench</h3><p>3D CAD · 3D printing<br>Soldering · Servo wiring<br>Testing · Debugging · Iteration</p></div></div><details class="experience"><summary>Beyond the workbench <span>EXPERIENCE <i aria-hidden="true">+</i></span></summary><div class="experience-list"><div><h3>Web Support Intern</h3><span>GD LABS & RESEARCH · NEPAL · APR 2023 – APR 2024</span><p>Maintained SQL databases behind research web applications and supported project communications.</p></div><div><h3>Storytelling & Engagement Intern</h3><span>ZERO UTOPIA · NEPAL · APR – NOV 2023</span><p>Created visual content, brand guidelines, and social media materials with Canva, Photoshop, and Illustrator.</p></div><div><h3>Digital Engagement Officer</h3><span>‘WE’ FOR CHANGE · NEPAL · MAR 2020 – MAR 2021</span><p>Redesigned and maintained the organization’s CMS website, adding donation integration, event tracking, and resource access.</p></div></div></details></section>
 
-    </div>
+    <section class="contact" id="contact" aria-labelledby="contact-title"><div class="contact-top"><p class="eyebrow availability"><span></span> SEEKING SUMMER 2027 INTERNSHIPS</p><span class="eyebrow">EMBEDDED / ROBOTICS / HARDWARE</span></div><h2 id="contact-title">Let’s build<br>something <em>real.</em></h2><div class="contact-bottom"><div><p>Have a bench I could learn at?<br>I’d love to be part of your next build.</p><a class="email" href="mailto:badalsulav@gmail.com">badalsulav@gmail.com</a><button type="button" class="copy-email" id="copy-email" aria-label="Copy email address">Copy email</button><span class="sr-only" id="copy-status" role="status"></span></div><div class="contact-links"><a href="https://github.com/sulav-badal" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">+</span></a><a href="assets/sulav-badal-resume.pdf" download>Download résumé <span aria-hidden="true">+</span></a></div></div></section>
+  </main>
+  <footer><a class="footer-name" href="#">SULAV BADAL</a><span>DESIGNED WITH INTENT. BUILT WITH CURIOSITY.</span><span>DENTON, TX <span aria-hidden="true">✳</span></span></footer>
 
-    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-    <script src="script.js"></script>
-  </body>
+  <dialog id="balance-dialog" aria-labelledby="balance-title">
+    <div class="balance-lab-header"><div><p class="eyebrow">MY SELF-BALANCING ROBOT / INTERACTIVE STUDY</p><h2 id="balance-title">Try to knock it over.</h2></div><button class="balance-close" type="button" aria-label="Close balancing experiment">Close <span aria-hidden="true">×</span></button></div>
+    <div class="balance-lab-main"><div class="balance-scene-wrap"><div id="balance-scene" role="img" aria-label="Interactive illustrative two-wheel balancing robot. Drag horizontally or use the push buttons to disturb it."></div><div class="balance-scene-instruction">DRAG GENTLY TO PUSH</div><span class="balance-simulation-note">ILLUSTRATIVE CONTROL SIMULATION</span></div>
+      <div class="balance-panel"><p class="eyebrow">DISTURB. CORRECT. SETTLE.</p><p class="balance-intro">Give it a push. Watch the wheels move under the body to bring it upright.</p><div class="balance-measurements"><div><span>BODY ANGLE</span><output id="balance-angle">0.0°</output></div><div><span>RESPONSE</span><output id="balance-response">At rest</output></div></div><div class="balance-trace"><canvas id="balance-trace" role="img" aria-label="Illustrative body angle over time"></canvas><div><span>ANGLE / TIME</span><span>SIMULATED</span></div></div><p id="balance-status" class="balance-status" role="status">Ready. Give it a gentle push.</p><div class="balance-buttons"><button type="button" data-balance-push="-0.7">Push left</button><button type="button" data-balance-push="0.7">Push right</button><button type="button" id="balance-reset">Reset</button></div><div class="balance-panel-footer"><button class="sound-toggle" type="button" data-sound-toggle aria-pressed="false" aria-label="Enable workshop sound" title="Workshop sound · M"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 8h4l5-4v14l-5-4H3Z"/><path class="sound-waves" d="M15 7a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-slash" d="m15 8 5 6m0-6-5 6"/></svg><span class="sound-label">Sound off</span></button><button type="button" id="balance-notes">My project notes</button></div><p class="balance-build-note">My UNT build uses Arduino, an MPU-6050, a TB6612FNG motor driver, and two DC motors. This browser study illustrates feedback control.</p></div></div>
+  </dialog>
 
+  <dialog id="lab-dialog" aria-label="Interactive electronics laboratory"><button class="lab-close" type="button">Close lab <span aria-hidden="true">×</span></button><div id="lab-mount"></div></dialog>
+  <dialog id="project-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" aria-label="Close project details">×</button><div id="dialog-content"></div></dialog>
+  <noscript><style>.power-gate{display:none!important}.project-experience,.connection-experience{height:auto!important;min-height:0!important}.project-stage,.connection-stage{position:relative!important;height:auto!important;min-height:0!important;padding:35px 5%}.project-canvas,.connection-canvas,.project-shade,.connection-shade,.project-footer,.connection-footer,.project-progress,.connection-progress,.project-visual-note,.connection-study-label{display:none!important}.project-stage-title,.project-copy,.connection-landing{position:relative!important;inset:auto!important;width:100%!important}.project-copy{margin-top:30px}.project-beat[hidden]{display:block!important}.project-beat{margin-top:30px}.connection-panel:not(.connection-landing){display:none!important}.connection-poster{opacity:.2!important}</style><p class="noscript">The portfolio and résumé remain available without JavaScript. Enable it for the interactive workbench, project walk, and soldering scene.</p></noscript>
+</body>
 </html>

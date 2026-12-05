@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-label="Stylized system sketch of an eighteen-servo hexapod, not a photograph of the built robot">
+            <defs><pattern id="draft-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" fill="none" stroke="#bec9ba" stroke-width=".5"/></pattern><filter id="sketch-shadow"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-opacity=".08"/></filter></defs>
+            <rect width="640" height="440" fill="url(#draft-grid)"/>
+            <g fill="none" stroke="#4e6354" stroke-width="1" opacity=".5"><circle cx="320" cy="220" r="165" stroke-dasharray="4 8"/><path d="M320 25v390M70 220h500" stroke-dasharray="3 9"/></g>
+            <g stroke="#324f3d" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#sketch-shadow)">
+              <path d="m272 170-73-53-66 36-40 55m171 11-85 7-52 62-15 33m162-54-47 74-68 20-12 45m224-236 73-53 66 36 40 55m-171 11 85 7 52 62 15 33m-162-54 47 74 68 20 12 45" stroke="#283f31" stroke-width="19"/>
+              <path d="m272 170-73-53-66 36-40 55m171 11-85 7-52 62-15 33m162-54-47 74-68 20-12 45m224-236 73-53 66 36 40 55m-171 11 85 7 52 62 15 33m-162-54 47 74 68 20 12 45" stroke="#7f9682" stroke-width="12"/>
+            </g>
+            <g fill="#c59669" stroke="#344e3b" stroke-width="3"><circle cx="199" cy="117" r="14"/><circle cx="133" cy="153" r="11"/><circle cx="179" cy="226" r="14"/><circle cx="127" cy="288" r="11"/><circle cx="227" cy="341" r="14"/><circle cx="159" cy="361" r="11"/><circle cx="441" cy="117" r="14"/><circle cx="507" cy="153" r="11"/><circle cx="461" cy="226" r="14"/><circle cx="513" cy="288" r="11"/><circle cx="413" cy="341" r="14"/><circle cx="481" cy="361" r="11"/></g>
+            <path d="m320 129 73 42v99l-73 42-73-42v-99Z" fill="#526f58" stroke="#2e4736" stroke-width="3"/>
+            <path d="m320 145 59 34v83l-59 34-59-34v-83Z" fill="none" stroke="#b5c3a5"/>
+            <g fill="#d6c69c"><circle cx="270" cy="184" r="4"/><circle cx="370" cy="184" r="4"/><circle cx="270" cy="258" r="4"/><circle cx="370" cy="258" r="4"/></g>
+            <rect x="295" y="185" width="50" height="69" rx="3" fill="#192c22" stroke="#c4c9b1"/><rect x="300" y="190" width="40" height="30" rx="2" fill="#abb5a8"/><path d="M307 233h26m-26 7h26m-26 7h26" stroke="#d3b976" stroke-width="2"/>
+            <g stroke="#b8794b" stroke-width="2" fill="none"><path d="M295 225h-18v-33h-13M345 225h18v-33h13M295 240h-18v20h-13M345 240h18v20h13"/></g>
+            <g font-family="monospace" fill="#3e5845" font-size="12"><text x="47" y="64">6 LEGS × 3 DOF</text><path d="M47 73h98l42 37" stroke="#758c78" fill="none"/><text x="466" y="381">18 MG90S SERVOS</text><path d="m468 367-11-29" stroke="#758c78"/></g>
+          </svg>

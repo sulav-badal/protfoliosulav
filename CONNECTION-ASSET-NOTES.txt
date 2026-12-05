@@ -1,0 +1,17 @@
+CONNECTION STUDY VISUAL
+
+Final project asset: dist/assets/connection-study.webp
+Dimensions: 1536 x 1024 pixels (3:2 landscape)
+Method: built-in image_gen imagegen. Text-to-image generation followed by WebP compression using Pillow; no content edits.
+Provenance: Original AI-generated conceptual illustration. It is an atmospheric wire-connection study, not a photograph of Sulav Badal's actual equipment or evidence of a completed project.
+Visual inspection: matte red PVC wires, separate exposed stranded copper ends nearly overlapping, unsoldered joint, dark green work surface, left-side negative space. No soldering iron, silver joint, neon, text, people, or unrelated hardware.
+Generation source retained at: /Users/sulavbadal/.codex/generated_images/01a2408e-abb7-70c0-9778-dd80632e0272/exec-f885701e-8e29-40f0-a5fb-3baee881a9d1.png
+
+FINAL PROMPT
+Use case: photorealistic-natural.
+Asset type: original editorial fallback photograph for an electrical-engineering portfolio's "Make the connection" visual story.
+Primary request: A precise, beautifully lit macro photograph of an unfinished low-voltage wire splice, ready to solder. Two separate muted dark-red PVC-insulated wire segments approach one another; about 8 millimeters of clean seven-strand copper are stripped at the ends. The copper ends are carefully aligned and just beginning to overlap at the right-center of the image, visibly unsoldered: distinct copper strands, no silver solder, no heat-shrink cover, not a finished joint.
+Scene: dark charcoal-green engineering work mat with understated real material grain and very faint fine wear.
+Composition: landscape 3:2, 1536 by 1024 framing; the wire junction is the clear primary subject at right-center, while the left forty percent is dark, calm, empty negative space for large website typography. Wire segments curve naturally into frame from the right edge and lower right, with believable contact shadows.
+Style and lighting: absolutely photorealistic high-end industrial editorial macro photography, natural warm desk-lamp key from upper left, subtle neutral fill, restrained shallow depth of field keeping the exposed copper junction readable. Tactile matte PVC insulation with minute surface texture and slightly irregular cut edges, fine warm copper strands with physically convincing reflections.
+Constraints: This is a conceptual illustration, not documentation of a real person's actual project. No soldering iron in this pre-action image. No circuit board, breadboard, robot, transformer, spark, electric glow, neon, smoke, person, hand, face, branding, logos, text, typography, watermarks, glossy CGI surfaces, plastic toy appearance, or unrelated tools. No extra conceptual ideas. Focus entirely on the two wire ends and the possibility of a connection.

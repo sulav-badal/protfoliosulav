@@ -1,0 +1,18 @@
+BENCH EDITORIAL VISUAL
+
+Final project asset: dist/assets/bench-editorial.webp
+Dimensions: 1536 x 1024 pixels (3:2 landscape)
+Method: built-in image_gen imagegen, generated from text, then lossily compressed to WebP using Pillow. No content edits.
+Provenance: Original AI-generated conceptual illustration. This is atmospheric editorial imagery, not a photograph of Sulav Badal's actual equipment or a record of his projects. Website use should not imply otherwise.
+Generation source retained at: /Users/sulavbadal/.codex/generated_images/01a2405c-33aa-79c2-8e90-62b6446c2ded/exec-b32ab0b4-46b4-4ac2-8793-99501a297799.png
+
+FINAL PROMPT
+Use case: photorealistic-natural
+Asset type: wide editorial background photograph for an electrical-engineering portfolio website, original conceptual illustration rather than evidence of a real person's project.
+Primary request: An authentic electronics prototyping workbench shown in tactile, photorealistic macro detail. A real ivory solderless breadboard wired to a small green ESP32-style microcontroller PCB, exposed silver RF shield, black chips, gold header pins, a few resistors and capacitors. Matte insulated red, yellow, blue and black jumper wires bend naturally from pins across the bench; short bare copper tips and believable hand-soldered joints. A red multimeter measurement probe and small wire cutters sit nearby.
+Scene/backdrop: dark desaturated green-charcoal anti-static engineering work mat, understated marks and fine physical wear, quiet authentic home robotics lab.
+Style/medium: high-end engineering magazine editorial photography, absolutely photorealistic materials and scale, 50mm macro lens, carefully controlled shallow depth of field; most of breadboard and component cluster readable, foreground and distance gently soft.
+Composition/framing: landscape 3:2, close oblique three-quarter view just above table height; breadboard and wiring the primary subject, irregular physical composition with useful dark breathing room around edges for website cropping.
+Lighting/mood: warm desk-lamp key light from one side, restrained cool neutral ambient fill, soft natural shadows, convincing brushed metal and plastic texture, cinematic but believable.
+Color palette: charcoal green background, warm ivory board, subdued green PCB, small realistic red/yellow/blue wire accents.
+Constraints: no person, no hands, no brand logos, no legible text, no typography, no watermark, no computer screen, no floating elements, no neon, no holograms, no glowing wires, no glossy CGI appearance, no hexapod robot. Make it look like a real engineering bench used to build and test hardware.
