@@ -57,8 +57,27 @@ export function sampleProjectState(progress,aspect=1.6){
   return {progress:p,phase:p<.34?'walk':p<.56?'controller':p<.78?'driver':p<.94?'actuator':'reveal',bodyX,bob,cycles,legs,camera,target,reveal,focusTarget};
 }
 
+/** Centered framing for a dedicated demonstration, independent of the homepage story layout. */
+export function sampleCenteredProjectShot(progress,aspect=1.6){
+  const state=sampleProjectState(progress,aspect),p=state.progress;
+  const a=Math.max(.25,Number.isFinite(Number(aspect))?Number(aspect):1.6);
+  const portrait=1-smooth(.80,1.40,a);
+  const controller=smooth(.27,.45,p),driver=smooth(.54,.67,p),actuator=smooth(.76,.87,p);
+  const walkTarget=[0,.76,0],walkOffset=mix([4.7,3.8,6.0],[8.2,6.6,10.5],portrait);
+  let target=mix(walkTarget,[.02,1.50,.31],controller);
+  let offset=mix(walkOffset,mix([1.45,1.90,1.85],[2.5,3.7,4.0],portrait),controller);
+  target=mix(target,[0,1.48,-.43],driver);
+  offset=mix(offset,mix([1.0,2.8,-2.15],[1.2,3.7,-3.8],portrait),driver);
+  target=mix(target,state.legs[5].coxa,actuator);
+  offset=mix(offset,mix([1.5,1.1,1.8],[2.3,1.7,3.2],portrait),actuator);
+  const reveal=smooth(.92,1,p);
+  target=mix(target,walkTarget,reveal);offset=mix(offset,walkOffset,reveal);
+  target=[target[0]+state.bodyX,target[1]+state.bob,target[2]];
+  return {...state,target,camera:target.map((value,index)=>value+offset[index])};
+}
+
 /** An illustrative reconstruction of Sulav's HexaBot architecture, not project CAD. */
-export function initProjectJourney(container,{reducedMotion=false,onReady,onPhase,onOverlay,initialProgress=0}={}){
+export function initProjectJourney(container,{reducedMotion=false,onReady,onPhase,onOverlay,initialProgress=0,framing='story'}={}){
   let renderer,disposed=false,suspended=false,visible=true,frame=0,previous=0,ready=false,goal=clamp(initialProgress),progress=clamp(initialProgress),lastPhase='',settle=50;
   let resizeObserver,intersectionObserver,environment;
   const textures=new Set();
@@ -157,7 +176,9 @@ export function initProjectJourney(container,{reducedMotion=false,onReady,onPhas
   function applyState(state){
     robot.position.set(state.bodyX,state.bob,0);
     state.legs.forEach((leg,i)=>{const part=legParts[i];poseLink(part.coxaLink,leg.hip,leg.coxa);poseLink(part.upperLink,leg.coxa,leg.knee);poseLink(part.lowerLink,leg.knee,leg.foot);part.upperServo.position.fromArray(leg.coxa);part.lowerServo.position.fromArray(leg.knee);v1.fromArray(leg.normal);part.upperServo.quaternion.setFromUnitVectors(Y,v1);part.lowerServo.quaternion.copy(part.upperServo.quaternion);part.foot.position.fromArray(leg.foot);});
-    const shot=reducedMotion?sampleProjectState(0,camera.aspect):state;camera.position.fromArray(shot.camera);look.fromArray(shot.target);camera.lookAt(look);camera.updateMatrixWorld();
+    const shot=reducedMotion?sampleProjectState(0,camera.aspect):state;
+    const framedShot=framing==='centered'?sampleCenteredProjectShot(shot.progress,camera.aspect):shot;
+    camera.position.fromArray(framedShot.camera);look.fromArray(framedShot.target);camera.lookAt(look);camera.updateMatrixWorld();
     focusLamp.target.position.set(state.focusTarget[0]+state.bodyX,state.focusTarget[1]+state.bob,state.focusTarget[2]);
     focusLamp.position.x=state.bodyX-.8;
     const inspection=smooth(.27,.44,state.progress)*(1-state.reveal);

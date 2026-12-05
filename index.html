@@ -7,10 +7,10 @@
   <meta property="og:url" content="https://www.sulavbadal.com.np/">
   <meta name="theme-color" content="#151c19">
   <meta name="description" content="Sulav Badal — electrical engineering student at UNT, building embedded systems and robots. Explore an interactive 3D workbench and the projects behind it.">
-  <meta property="og:title" content="Sulav Badal — Code meets the physical world">
+  <meta property="og:title" content="Sulav Badal — I learn by building">
   <meta property="og:description" content="Embedded systems. Robotics. A hands-on electrical engineering portfolio.">
   <meta property="og:image" content="https://www.sulavbadal.com.np/assets/bench-editorial.webp">
-  <title>Sulav Badal — Code meets the physical world</title>
+  <title>Sulav Badal — I learn by building</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='16' fill='%23151c19'/%3E%3Cpath d='M19 26h30v14H31v14h30M19 20v12M61 48v12' fill='none' stroke='%23efb185' stroke-width='7'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/space-grotesk-500.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="modulepreload" href="assets/three.module.min.js">
@@ -21,6 +21,7 @@
   </script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="narrative.css">
+  <link rel="stylesheet" href="home-projects.css">
   <script type="module" src="app.js"></script>
 </head>
 <body class="vision-active">
@@ -46,10 +47,11 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow availability"><span></span> OPEN FOR SUMMER 2027 INTERNSHIPS</p>
-        <h1 id="hero-title">Code meets<br>the <em>physical</em><br>world.</h1>
-        <p class="hero-description">I’m Sulav. I design, wire, and program things that sense, respond, and move.</p>
+        <h1 id="hero-title">I’m Sulav.<br>I learn by<br><em>building.</em></h1>
+        <p class="hero-description">I design the parts, wire the circuits, and write the code. Then comes my favorite part: finding out what actually works.</p>
         <p class="hero-focus">Electrical engineering student at UNT.<br>Embedded systems · Robotics · Hardware prototyping.</p>
-        <div class="hero-actions"><a class="button button-light" href="#project-experience">Follow a build <span aria-hidden="true">+</span></a><a class="text-link resume-link" href="assets/sulav-badal-resume.pdf" download>Grab my résumé <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg></a></div>
+        <div class="hero-actions"><a class="button button-light" href="#work">Explore my projects <span aria-hidden="true">↓</span></a><a class="text-link resume-link" href="assets/sulav-badal-resume.pdf" download>Grab my résumé <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg></a></div>
+        <nav class="hero-project-links" aria-label="Open a project"><span>OPEN A PROJECT. TRY IT YOURSELF.</span><a href="hexabot.html">HexaBot <span aria-hidden="true">↗</span></a><a href="watering.html">Plant watering <span aria-hidden="true">↗</span></a><a href="balance.html">Balancing robot <span aria-hidden="true">↗</span></a></nav>
         <div class="hero-location"><span class="crosshair" aria-hidden="true">+</span> DENTON, TEXAS <span class="location-separator">/</span> BUILT ON CURIOSITY</div>
       </div>
       <div class="bench" id="bench">
@@ -96,8 +98,8 @@
           <article class="project-beat" data-project-phase="walk"><p class="eyebrow">DESIGNED. PRINTED. WIRED.</p><h3>A build that<br><em>moves.</em></h3><p>Twenty-four custom PLA parts.<br>Six legs. Eighteen calibrated joints.</p><span class="project-detail">Earlier revisions walked, turned, and sidestepped.<br>Current work: paired gait and a V2 redesign.</span></article>
           <article class="project-beat" data-project-phase="controller" hidden><p class="eyebrow">INSIDE MY BUILD / ESP32</p><h3>Where the<br><em>gait begins.</em></h3><p>My ESP32 sends commands over I²C.<br>GPIO 21 and 22 connect the controller to the servo boards.</p></article>
           <article class="project-beat" data-project-phase="driver" hidden><p class="eyebrow">TWO PCA9685 BOARDS</p><h3>One command.<br><em>Eighteen joints.</em></h3><p>I wired eighteen MG90S servos through two PWM controllers, at addresses 0x40 and 0x60.</p><span class="project-detail">50 Hz PWM · UBEC-regulated 5 V servo rail</span></article>
-          <article class="project-beat" data-project-phase="actuator" hidden><p class="eyebrow">THREE DEGREES OF FREEDOM / EACH LEG</p><h3>Built at<br><em>every joint.</em></h3><p>Custom printed links, soldered wiring, and individual servo calibration.</p><button class="project-story-link" type="button" data-project="hexabot">My build notes <span aria-hidden="true">+</span></button></article>
-          <article class="project-beat" data-project-phase="reveal" hidden><p class="eyebrow">THE PHYSICAL BUILD</p><h3>From the model.<br><em>To my bench.</em></h3><p>The printed brackets, servo wiring, and assembly behind the reconstruction.</p><span class="project-detail">Original project photographs. Earlier build stages.</span><a class="project-story-link" href="https://github.com/sulav-badal/Hexapod" target="_blank" rel="noopener noreferrer">Explore the project <span aria-hidden="true">+</span></a></article>
+          <article class="project-beat" data-project-phase="actuator" hidden><p class="eyebrow">THREE DEGREES OF FREEDOM / EACH LEG</p><h3>Built at<br><em>every joint.</em></h3><p>Custom printed links, soldered wiring, and individual servo calibration.</p><a class="project-story-link" href="hexabot.html">Open the HexaBot project <span aria-hidden="true">→</span></a></article>
+          <article class="project-beat" data-project-phase="reveal" hidden><p class="eyebrow">THE PHYSICAL BUILD</p><h3>From the model.<br><em>To my bench.</em></h3><p>The printed brackets, servo wiring, and assembly behind the reconstruction.</p><span class="project-detail">Original project photographs. Earlier build stages.</span><a class="project-story-link" href="hexabot.html">Open the HexaBot project <span aria-hidden="true">→</span></a></article>
         </div>
         <div class="project-footer"><span>SCROLL TO WALK. KEEP GOING TO LOOK CLOSER.</span><nav aria-label="HexaBot camera views"><a href="#project-walk" data-project-link="walk" aria-current="step">Walk</a><a href="#project-controller" data-project-link="controller">ESP32</a><a href="#project-driver" data-project-link="driver">Wiring</a><a href="#project-actuator" data-project-link="actuator">Joints</a><a href="#project-reveal" data-project-link="reveal">Build</a></nav></div>
         <div class="project-progress" aria-hidden="true"><span id="project-progress-fill"></span></div>
@@ -155,13 +157,13 @@
 </svg>
 
 
-      <div class="section-heading"><div><p class="eyebrow">SELECTED BUILDS</p><h2 id="work-title">Different builds.<br><em>The same curiosity.</em></h2></div><div class="work-introduction"><p>Robotics, embedded systems, sensor-driven control, and software. The builds behind the curiosity.</p><button type="button" class="work-lab-link" data-open-lab>Open the engineering lab <span aria-hidden="true">+</span></button></div></div>
+      <div class="section-heading"><div><p class="eyebrow">SELECTED BUILDS</p><h2 id="work-title">Different builds.<br><em>The same curiosity.</em></h2></div><div class="work-introduction"><p>Pick a build and take it for a test. Each project has its own interactive demonstration and a look at the hardware behind it.</p><p class="project-open-hint">Click any project card to open its demo and build notes.</p><button type="button" class="work-lab-link" data-open-lab>Open the engineering lab <span aria-hidden="true">+</span></button></div></div>
       <div class="project-studies">
-        <article class="project-study">
+        <article class="project-study"><a class="project-card-link" href="balance.html" aria-labelledby="card-balance-title"><span class="project-open-badge" aria-hidden="true">OPEN PROJECT <span>↗</span></span>
           <div class="small-project-art balance-art" aria-hidden="true"><div class="balance-orbit"></div><div class="balance-robot"><div class="balance-board"><span>IMU</span><i></i><i></i><i></i></div><div class="axle"></div><div class="wheel wheel-left"></div><div class="wheel wheel-right"></div></div><span class="art-label">SENSE. CORRECT. REPEAT.</span></div>
-          <div class="study-copy"><p class="eyebrow">FEEDBACK & CONTROL</p><h3>Finding balance.</h3><p class="study-name">Self-balancing robot · UNT</p><p>A two-wheel robot that uses IMU feedback to stay upright and correct itself in real time. Built from an Elegoo design.</p><div class="tags"><span>ARDUINO</span><span>MPU-6050</span><span>MOTOR CONTROL</span></div><button class="project-link" type="button" data-open-balance>Try to knock it over <span aria-hidden="true">+</span></button></div>
-        </article>
-        <article class="project-study">
+          <div class="study-copy"><p class="eyebrow">FEEDBACK & CONTROL</p><h3 id="card-balance-title">Self-balancing robot</h3><p class="study-name">Self-balancing robot · UNT</p><p>A two-wheel robot that uses IMU feedback to stay upright and correct itself in real time. Built from an Elegoo design.</p><div class="tags"><span>ARDUINO</span><span>MPU-6050</span><span>MOTOR CONTROL</span></div><span class="project-link"><span class="project-link-label"><b>Open project</b><small>INTERACTIVE DEMO + BUILD NOTES</small></span><span aria-hidden="true">→</span></span></div>
+        </a></article>
+        <article class="project-study"><a class="project-card-link" href="hexabot.html" aria-labelledby="card-hexabot-title"><span class="project-open-badge" aria-hidden="true">OPEN PROJECT <span>↗</span></span>
           <div class="small-project-art hexabot-art">          <svg class="hexabot-sketch" viewBox="0 0 640 440" role="img" aria-label="Stylized system sketch of an eighteen-servo hexapod, not a photograph of the built robot">
             <defs><pattern id="draft-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" fill="none" stroke="#bec9ba" stroke-width=".5"/></pattern><filter id="sketch-shadow"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-opacity=".08"/></filter></defs>
             <rect width="640" height="440" fill="url(#draft-grid)"/>
@@ -178,14 +180,14 @@
             <g stroke="#b8794b" stroke-width="2" fill="none"><path d="M295 225h-18v-33h-13M345 225h18v-33h13M295 240h-18v20h-13M345 240h18v20h13"/></g>
             <g font-family="monospace" fill="#3e5845" font-size="12"><text x="47" y="64">6 LEGS × 3 DOF</text><path d="M47 73h98l42 37" stroke="#758c78" fill="none"/><text x="466" y="381">18 MG90S SERVOS</text><path d="m468 367-11-29" stroke="#758c78"/></g>
           </svg><span class="art-label">DESIGN. PRINT. WIRE. REPEAT.</span></div>
-          <div class="study-copy"><p class="eyebrow">EMBEDDED MOTION & FABRICATION</p><h3>From the joints up.</h3><p class="study-name">HexaBot · In development</p><p>A robot I designed and 3D-printed from scratch. Twenty-four custom parts, eighteen servos, and one ESP32 connecting it all.</p><div class="tags"><span>ESP32</span><span>I²C / PWM</span><span>3D PRINTING</span></div><button class="project-link" type="button" data-project="hexabot">Inside the build <span aria-hidden="true">+</span></button></div>
-        </article>
-        <article class="project-study">
+          <div class="study-copy"><p class="eyebrow">EMBEDDED MOTION & FABRICATION</p><h3 id="card-hexabot-title">HexaBot</h3><p class="study-name">HexaBot · In development</p><p>A robot I designed and 3D-printed from scratch. Twenty-four custom parts, eighteen servos, and one ESP32 connecting it all.</p><div class="tags"><span>ESP32</span><span>I²C / PWM</span><span>3D PRINTING</span></div><span class="project-link"><span class="project-link-label"><b>Open project</b><small>INTERACTIVE DEMO + BUILD NOTES</small></span><span aria-hidden="true">→</span></span></div>
+        </a></article>
+        <article class="project-study"><a class="project-card-link" href="watering.html" aria-labelledby="card-watering-title"><span class="project-open-badge" aria-hidden="true">OPEN PROJECT <span>↗</span></span>
           <div class="small-project-art sensing-art" aria-hidden="true"><div class="sensor-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="moisture-probe"><span></span><i></i><i></i></div><span class="art-label">SOIL → SENSOR → DECISION</span></div>
-          <div class="study-copy"><p class="eyebrow">SENSING & AUTOMATION</p><h3>A little more aware.</h3><p class="study-name">Automatic watering system</p><p>An Arduino system that listens to soil-moisture sensors, waters plants when needed, and reports the readings.</p><div class="tags"><span>ARDUINO</span><span>SOIL MOISTURE</span><span>CONTROL LOGIC</span></div><button class="project-link" type="button" data-project="watering">Inside the sensing system <span aria-hidden="true">+</span></button></div>
-        </article>
+          <div class="study-copy"><p class="eyebrow">SENSING & AUTOMATION</p><h3 id="card-watering-title">Automatic plant watering</h3><p class="study-name">Automatic watering system</p><p>An Arduino system that listens to soil-moisture sensors, waters plants when needed, and reports the readings.</p><div class="tags"><span>ARDUINO</span><span>SOIL MOISTURE</span><span>CONTROL LOGIC</span></div><span class="project-link"><span class="project-link-label"><b>Open project</b><small>INTERACTIVE DEMO + BUILD NOTES</small></span><span aria-hidden="true">→</span></span></div>
+        </a></article>
       </div>
-      <div class="software-note"><span class="software-icon" aria-hidden="true">{ }</span><div><span class="eyebrow">ALSO ON MY BENCH</span><h3>Hardware curiosity. Software foundations.</h3><p>Meropaw is my Python pet-management application, built around normalized data models, appointments, and notifications.</p></div><button class="project-link" type="button" data-project="meropaw">Project notes <span aria-hidden="true">+</span></button></div>
+      <div class="software-note"><span class="software-icon" aria-hidden="true">{ }</span><div><span class="eyebrow">ALSO ON MY BENCH</span><h3>Hardware curiosity. Software foundations.</h3><p>Meropaw is my Python pet-management application, built around normalized data models, appointments, and notifications.</p></div><a class="project-link" href="meropaw.html">Open project <span aria-hidden="true">→</span></a></div>
     </section>
 
     <section class="story" id="story" aria-labelledby="story-title">

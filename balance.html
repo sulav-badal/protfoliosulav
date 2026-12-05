@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151c19">
+  <meta name="description" content="Sulav Badal’s self-balancing robot: an interactive demonstration of how IMU feedback and motor control bring a two-wheel robot back upright.">
+  <link rel="canonical" href="https://www.sulavbadal.com.np/balance.html">
+  <meta property="og:url" content="https://www.sulavbadal.com.np/balance.html">
+  <meta property="og:title" content="Self-balancing robot — Sulav Badal">
+  <meta property="og:description" content="Give the robot a push. Watch the feedback loop bring it back.">
+  <title>Self-balancing robot — Sulav Badal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='16' fill='%23151c19'/%3E%3Cpath d='M19 26h30v14H31v14h30M19 20v12M61 48v12' fill='none' stroke='%23efb185' stroke-width='7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project-pages.css">
+  <link rel="stylesheet" href="balance-page.css">
+  <link rel="modulepreload" href="balance-lab.js">
+  <script type="module" src="balance-page.js"></script>
+</head>
+<body class="case-page balance-case">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="case-header">
+    <a class="case-brand" href="index.html" aria-label="Sulav Badal home">SULAV BADAL<small>ELECTRICAL ENGINEERING</small></a>
+    <nav class="case-nav" aria-label="Project navigation"><a class="case-back" href="index.html#work"><span aria-hidden="true">↖</span> All projects</a><a href="hexabot.html">HexaBot</a><a href="watering.html">Watering system</a><a href="balance.html" aria-current="page">Balancing robot</a></nav>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <p class="case-kicker">FROM MY BENCH / FEEDBACK &amp; CONTROL</p>
+      <h1 id="case-title">Two wheels.<br>Always <em>correcting.</em></h1>
+      <p class="case-intro">My self-balancing robot has to keep sensing and moving to stay upright. Give the model a push and follow what happens next.</p>
+      <div class="case-meta"><span>ARDUINO</span><span>MPU-6050 IMU</span><span>MOTOR CONTROL</span><span>UNT BUILD · ELEGOO DESIGN</span></div>
+      <a class="button button-light" href="#demo">Try the balancing robot <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="demo-shell" id="demo" aria-labelledby="demo-title">
+      <div class="demo-stage">
+        <div class="demo-topline"><span class="demo-label">01 / PUSH. CORRECT. SETTLE.</span><span class="balance-state-label" id="balance-state-label">READY FOR A PUSH</span></div>
+        <div class="demo-viewport" id="balance-page-scene" role="img" aria-label="Illustrative two-wheel robot. Drag sideways to disturb its balance, or use the Push left and Push right buttons.">
+          <img class="balance-poster" src="assets/balance-study.svg" alt="Illustration of a two-wheel balancing robot with a controller and sensor" width="640" height="440">
+        </div>
+        <div class="demo-controls balance-push-controls" aria-label="Disturb the robot">
+          <button class="demo-button" type="button" data-page-push="-0.7" disabled><span aria-hidden="true">←</span> Push left</button>
+          <button class="demo-button" type="button" data-page-push="0.7" disabled>Push right <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="demo-instruction">Drag sideways, or use the push buttons <span aria-hidden="true">↔</span></p>
+      </div>
+      <div class="demo-panel">
+        <p class="case-kicker">YOUR TURN</p>
+        <h2 id="demo-title">Try to knock it over.</h2>
+        <p>A small push tilts the body. The controller responds by rolling the wheels underneath it.</p>
+        <div class="demo-readouts">
+          <div class="demo-reading"><span>BODY ANGLE</span><output id="balance-page-angle" aria-live="off">0.0°</output></div>
+          <div class="demo-reading"><span>RESPONSE</span><output id="balance-page-response" aria-live="off">At rest</output></div>
+        </div>
+        <div class="balance-page-trace">
+          <canvas id="balance-page-trace" role="img" aria-label="Simulated body angle over the last seven seconds. A flat center line means the robot has settled upright."></canvas>
+          <div><span>BODY ANGLE / LAST 7 SECONDS</span><span>SIMULATED</span></div>
+        </div>
+        <div class="demo-controls balance-secondary-controls"><button class="demo-button" id="balance-page-reset" type="button" disabled>Reset upright</button><button class="demo-button" id="balance-page-pause" type="button" aria-pressed="false" disabled>Pause demo</button></div>
+        <p class="demo-status" id="balance-page-status" role="status">Loading the interactive study. The project details are below.</p>
+        <p class="balance-range-note">Several strong pushes can exceed the model’s recovery range. Reset to try again.</p>
+      </div>
+      <p class="demo-caption">Interactive reconstruction. The motion and graph illustrate feedback control; they are not measurements from my physical robot.</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="loop-title">
+      <p class="case-kicker">WHAT YOU ARE WATCHING</p>
+      <h2 id="loop-title">A fall becomes feedback.</h2>
+      <div class="case-grid balance-loop">
+        <article class="case-step"><span class="case-number">01 / SENSE</span><h3>Read the lean.</h3><p>The MPU-6050 provides the motion feedback the controller needs to recognize that the body is moving away from upright.</p></article>
+        <article class="case-step"><span class="case-number">02 / DECIDE</span><h3>Make a correction.</h3><p>The Arduino uses the feedback to decide how the motors should respond. The correction changes as the body moves.</p></article>
+        <article class="case-step"><span class="case-number">03 / MOVE</span><h3>Get underneath it.</h3><p>The motor driver powers the wheels. Moving the base changes the lean, and the controller reads the result again.</p></article>
+      </div>
+    </section>
+
+    <section class="case-section balance-build" aria-labelledby="build-title">
+      <div><p class="case-kicker">THE PHYSICAL PROJECT</p><h2 id="build-title">What I worked with.</h2><p class="case-intro">I built this robot at UNT from an Elegoo design. It brought the sensor, controller, motor driver, and moving hardware together in one system.</p><p class="case-note">The browser study above isolates the balancing behavior. The physical build also includes an ultrasonic sensor.</p></div>
+      <dl class="case-specs"><div><dt>Controller</dt><dd>Arduino</dd></div><div><dt>Motion feedback</dt><dd>MPU-6050 IMU</dd></div><div><dt>Motor driver</dt><dd>TB6612FNG</dd></div><div><dt>Drive</dt><dd>Two 12 V, 360 RPM DC motors</dd></div><div><dt>Additional sensing</dt><dd>Ultrasonic sensor</dd></div><div><dt>Build reference</dt><dd>Elegoo design · built at UNT</dd></div></dl>
+    </section>
+
+    <nav class="case-next" aria-label="Explore another project"><a href="hexabot.html"><div><span>DESIGN &amp; FABRICATION</span><strong>Walk through HexaBot</strong></div><i aria-hidden="true">↗</i></a><a href="watering.html"><div><span>SENSING &amp; AUTOMATION</span><strong>Try the watering system</strong></div><i aria-hidden="true">↗</i></a></nav>
+  </main>
+  <footer class="case-footer"><a href="index.html#work">Back to all projects <span aria-hidden="true">↖</span></a><a href="mailto:badalsulav@gmail.com">Get in touch <span aria-hidden="true">↗</span></a></footer>
+  <noscript><p class="case-note">The build details and system explanation are available above. Enable JavaScript to push the robot and watch its simulated response.</p></noscript>
+</body>
+</html>

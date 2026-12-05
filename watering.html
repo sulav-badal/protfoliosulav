@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151c19">
+  <title>Automatic watering system — Sulav Badal</title>
+  <meta name="description" content="Explore Sulav Badal’s Arduino watering project. Change the soil moisture and follow the sensor, control decision, and watering response in an interactive 3D study.">
+  <link rel="canonical" href="https://www.sulavbadal.com.np/watering.html">
+  <meta property="og:title" content="Automatic watering system — Sulav Badal">
+  <meta property="og:description" content="A small Arduino system that pays attention to the soil. Try the interactive watering demonstration.">
+  <meta property="og:url" content="https://www.sulavbadal.com.np/watering.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='16' fill='%23151c19'/%3E%3Cpath d='M40 60V28m0 15C18 45 18 21 18 21s24-1 22 22Zm0-7c0-20 23-22 23-22s2 23-23 22Z' fill='none' stroke='%23bad1bb' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project-pages.css">
+  <link rel="stylesheet" href="watering-page.css">
+  <link rel="modulepreload" href="assets/three.module.min.js">
+  <script type="module" src="watering-page.js"></script>
+</head>
+<body class="case-page watering-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="case-header">
+    <a class="brand" href="index.html" aria-label="Sulav Badal home"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M7 12h21v9H14v9h21M7 7v10M35 25v10"/></svg><span>SULAV BADAL<span class="brand-sub">ELECTRICAL ENGINEERING</span></span></a>
+    <nav class="case-nav" aria-label="Project navigation"><a href="hexabot.html">HexaBot</a><a href="watering.html" aria-current="page">Watering</a><a href="balance.html">Balancing robot</a><a class="case-back" href="index.html#work">← All projects</a></nav>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div><p class="case-kicker">SENSING / EMBEDDED AUTOMATION</p><h1 id="case-title">The soil asks.<br><em>The system responds.</em></h1></div>
+      <div class="case-intro"><p>I built an Arduino watering system that reads soil-moisture sensors, waters when needed, and reports the readings. A small project with a very physical result.</p><div class="case-meta"><span>ARDUINO</span><span>SOIL-MOISTURE SENSING</span><span>CONTROL LOGIC</span></div><a class="button button-light" href="#demo">Try the watering demo <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section class="demo-shell" id="demo" aria-labelledby="water-demo-title">
+      <div class="demo-stage">
+        <div class="demo-topline"><span class="demo-label">A SMALL SYSTEM, WORKING TOGETHER</span><span class="water-state-indicator" id="water-scene-state">MONITORING</span></div>
+        <div class="demo-viewport" id="water-scene" role="img" aria-label="Illustrative 3D watering system with a potted plant, soil-moisture probe, Arduino-style board, water reservoir, and tubing.">
+          <div class="water-static-scene" id="water-fallback"><svg viewBox="0 0 720 470" role="img" aria-label="Watering system diagram: soil sensor to Arduino control to watering tube"><defs><linearGradient id="pot-color" x2="1" y2="1"><stop stop-color="#b97e5c"/><stop offset="1" stop-color="#754733"/></linearGradient></defs><path d="M55 392h610" stroke="#6d7764"/><path d="M398 240v-76c0-38-187-36-187 0v82" fill="none" stroke="#9aab98" stroke-width="8"/><rect x="146" y="270" width="137" height="85" rx="8" fill="#375e56" stroke="#8da48c"/><rect x="182" y="283" width="60" height="38" fill="#15261f"/><path d="M276 300h47v-62h57" fill="none" stroke="#d8b17b" stroke-width="3"/><path d="M352 255h174l-23 124H375Z" fill="url(#pot-color)"/><ellipse cx="439" cy="255" rx="87" ry="23" fill="#402d24" stroke="#c58a65" stroke-width="8"/><path d="M440 255V120m0 64c-75-3-78-63-78-63s79-5 78 63Zm0-29c0-65 72-67 72-67s-1 65-72 67Z" fill="#536e42" stroke="#81956e" stroke-width="3"/><path d="M389 227v57m10-57v57" stroke="#b8b399" stroke-width="5"/><rect x="567" y="264" width="69" height="110" rx="4" fill="#649e9d" fill-opacity=".15" stroke="#9baaa1"/><path d="M572 308h59v61h-59Z" fill="#639d9e" fill-opacity=".35"/><path d="M604 266V179c0-28-110-28-110 0v65" fill="none" stroke="#65817a" stroke-width="7"/><g fill="#a9b7a4" font-family="monospace" font-size="14"><text x="150" y="421">ARDUINO</text><text x="364" y="421">SOIL + PROBE</text><text x="559" y="421">WATER</text></g></svg></div>
+        </div>
+        <div class="demo-controls water-scenario-buttons"><button class="demo-button" type="button" data-water-scenario="dry">Dry soil <span aria-hidden="true">↘</span></button><button class="demo-button" type="button" data-water-scenario="wet">Wet soil <span aria-hidden="true">↗</span></button></div>
+        <p class="demo-instruction water-drag-hint">DRAG TO LOOK AROUND · CHOOSE A SOIL SCENARIO</p>
+        <p class="demo-caption">Illustrative reconstruction. Use the controls to explore the sensor → decision → watering loop.</p>
+      </div>
+      <div class="demo-panel">
+        <p class="case-kicker">TRY IT YOURSELF</p><h2 id="water-demo-title">Make the soil dry.</h2><p>Set the soil moisture. Watch the controller water dry soil, then switch off automatically.</p>
+        <div class="water-moisture-control"><label for="water-moisture">Soil moisture <output id="water-moisture-value" for="water-moisture">42%</output></label><input id="water-moisture" type="range" min="0" max="100" value="42" step="1" aria-describedby="water-slider-help"><div class="water-slider-extremes" aria-hidden="true"><span>Dry</span><span>Wet</span></div><p class="sr-only" id="water-slider-help">Set a simulated moisture level. Watering starts below 32 percent and stops at 55 percent.</p></div>
+        <div class="demo-readouts"><div class="demo-reading"><span>CONTROLLER</span><output id="water-decision">Monitoring</output></div><div class="demo-reading"><span>WATERING</span><output id="water-pump-state">Off</output></div></div>
+        <ol class="water-loop" aria-label="The watering control loop"><li data-water-step="sensor" class="is-active"><span>01</span> Read the soil</li><li data-water-step="decision"><span>02</span> Decide whether to water</li><li data-water-step="response"><span>03</span> Water, then read again</li></ol>
+        <p class="demo-status" id="water-status" role="status">Ready. Try the dry-soil scenario.</p>
+        <div class="demo-controls"><button class="demo-button" type="button" id="water-pause" aria-pressed="false">Pause demo</button><button class="demo-button" type="button" id="water-reset">Reset</button></div>
+      </div>
+    </section>
+
+    <p class="case-note water-simulation-note">Browser simulation. The 32% / 55% switching points, normalized readings, and illustrated parts explain the idea; they are not measurements or a wiring specification from my build.</p>
+
+    <section class="case-section" aria-labelledby="water-build-title"><p class="case-kicker">WHAT I BUILT</p><h2 id="water-build-title">A useful reason to<br><em>connect the pieces.</em></h2><div class="case-grid"><article class="case-step"><span class="case-number">01 / SENSE</span><h3>Start with the soil.</h3><p>The moisture sensors give the Arduino an input from the plant’s environment. The system reports those readings to the user.</p></article><article class="case-step"><span class="case-number">02 / DECIDE</span><h3>Turn a reading into an action.</h3><p>The control logic uses that input to decide when watering is needed. In the study above, separate start and stop points keep the output from rapidly switching.</p></article><article class="case-step"><span class="case-number">03 / RESPOND</span><h3>Let the hardware do something.</h3><p>The output waters the plant, changing the same condition the sensor is watching. It is the kind of loop I enjoy building: a reading, a decision, and a physical response.</p></article></div></section>
+    <section class="case-section water-recruiter-note" aria-labelledby="water-engineering-title"><div><p class="case-kicker">THE ENGINEERING THREAD</p><h2 id="water-engineering-title">Small project.<br><em>Whole-system thinking.</em></h2></div><p>This project brought sensing, embedded programming, and a practical task together. It sits alongside my robots because the underlying question is similar: how do I make hardware respond to what is happening around it?</p></section>
+    <nav class="case-next" aria-label="Explore another project"><a href="hexabot.html"><span>DESIGN + FABRICATION</span><strong>Explore HexaBot <span aria-hidden="true">↗</span></strong></a><a href="balance.html"><span>FEEDBACK + MOTION</span><strong>Try the balancing robot <span aria-hidden="true">↗</span></strong></a></nav>
+  </main>
+  <footer><a class="footer-name" href="index.html">SULAV BADAL</a><a href="index.html#work">← Back to all projects</a><a href="mailto:badalsulav@gmail.com">Let’s talk about the build ↗</a></footer>
+  <noscript><style>.water-moisture-control,.demo-controls,.demo-readouts,.water-loop{display:none}.water-static-scene{display:grid!important}</style><p class="case-note">The project explanation and system diagram are available above. Enable JavaScript to try the interactive demonstration.</p></noscript>
+</body>
+</html>

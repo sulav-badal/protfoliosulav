@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151c19">
+  <meta name="description" content="Inside Sulav Badal’s HexaBot: a custom-designed, 3D-printed six-legged robot. Explore the walking study, ESP32, servo wiring, and original build photographs.">
+  <meta property="og:title" content="HexaBot — Sulav Badal">
+  <meta property="og:description" content="I designed the parts, printed them, wired eighteen servos, and gave six legs a way to move.">
+  <meta property="og:url" content="https://www.sulavbadal.com.np/hexabot.html">
+  <meta property="og:image" content="https://www.sulavbadal.com.np/assets/hexabot-assembly.jpg">
+  <link rel="canonical" href="https://www.sulavbadal.com.np/hexabot.html">
+  <title>HexaBot — Sulav Badal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='16' fill='%23151c19'/%3E%3Cpath d='M19 26h30v14H31v14h30M19 20v12M61 48v12' fill='none' stroke='%23efb185' stroke-width='7'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/space-grotesk-500.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="modulepreload" href="assets/three.module.min.js">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project-pages.css">
+  <link rel="stylesheet" href="hexabot-page.css">
+  <script type="module" src="hexabot-page.js"></script>
+</head>
+<body class="case-page hexabot-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="case-header">
+    <a class="case-brand" href="index.html" aria-label="Sulav Badal home">SULAV BADAL <small>ELECTRICAL ENGINEERING</small></a>
+    <nav class="case-nav" aria-label="Project navigation">
+      <a class="case-back" href="index.html#work"><span aria-hidden="true">↖</span> All projects</a>
+      <a href="hexabot.html" aria-current="page">HexaBot</a>
+      <a href="watering.html">Plant watering</a>
+      <a href="balance.html">Balancing robot</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <p class="case-kicker">01 / MY BUILDS · ROBOTICS &amp; FABRICATION</p>
+      <h1 id="case-title">HexaBot.</h1>
+      <p class="case-intro">I designed the parts, printed them in PLA, wired eighteen servos, and gave six legs a way to move.</p>
+      <div class="case-meta"><span>24 PRINTED PARTS</span><span>18 SERVO JOINTS</span><span>ESP32</span><span>IN DEVELOPMENT</span></div>
+      <a class="case-demo-link" href="#demo">Try the robot <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="demo-shell" id="demo" aria-labelledby="hexabot-demo-title">
+      <div class="demo-stage">
+        <div class="demo-topline"><span>HEXABOT / THE WALKING STUDY</span><span id="hexabot-view-label">01 · WALK</span></div>
+        <div class="demo-viewport hexabot-viewport">
+          <img class="hexabot-demo-poster" src="assets/hexabot-study.svg" alt="Illustrative diagram of the HexaBot’s six legs and eighteen servo joints" width="640" height="440">
+          <div id="hexabot-scene" class="hexabot-scene" role="img" aria-label="Illustrative 3D HexaBot reconstruction. Use the controls to watch its gait or inspect the controller, wiring, and servo joints."></div>
+          <div id="hexabot-overlay" class="hexabot-overlay" aria-hidden="true"></div>
+          <div class="hexabot-scene-note" aria-hidden="true"><span>DESIGNED.</span><span>PRINTED.</span><span>WIRED.</span></div>
+        </div>
+        <div class="hexabot-controls">
+        <div class="demo-controls hexabot-mode-controls" role="group" aria-label="Choose a HexaBot view">
+          <button class="demo-button hexabot-mode" type="button" data-hexabot-mode="walk" aria-pressed="true">Walk</button>
+          <button class="demo-button hexabot-mode" type="button" data-hexabot-mode="controller" aria-pressed="false">ESP32</button>
+          <button class="demo-button hexabot-mode" type="button" data-hexabot-mode="driver" aria-pressed="false">Wiring</button>
+          <button class="demo-button hexabot-mode" type="button" data-hexabot-mode="actuator" aria-pressed="false">Joints</button>
+        </div>
+        <div class="demo-controls hexabot-playback" role="group" aria-label="Walking playback">
+          <button class="demo-button" type="button" id="hexabot-play" aria-pressed="false">Play walking</button>
+          <button class="demo-button" type="button" id="hexabot-restart">Restart</button>
+        </div>
+        <div class="hexabot-scrub"><label class="hexabot-scrub-label" for="hexabot-gait">Move through a step <span>DRAG TO PAUSE</span></label>
+        <input class="hexabot-gait" id="hexabot-gait" type="range" min="0" max="260" step="1" value="0" aria-describedby="hexabot-gait-help"><span class="sr-only" id="hexabot-gait-help">Drag to pause and position the legs yourself.</span></div>
+        </div>
+        <p class="demo-caption">Interactive reconstruction of my project. The original build photographs are below.</p>
+      </div>
+      <div class="demo-panel">
+        <p class="case-kicker">TAKE A CLOSER LOOK</p>
+        <h2 id="hexabot-demo-title">Start with a step.</h2>
+        <p class="demo-instruction">Watch the gait, then choose a component to move the camera inside the build.</p>
+        <div class="hexabot-component">
+          <span id="hexabot-component-kicker">SIX LEGS / THREE JOINTS EACH</span>
+          <h3 id="hexabot-component-title">A gait, one foot at a time.</h3>
+          <p id="hexabot-component-text">The study moves forward and back through a planted-foot gait. Each leg has a hip, upper link, and lower link.</p>
+          <p id="hexabot-path" class="hexabot-path">ESP32 → PWM controllers → servos</p>
+        </div>
+        <p class="demo-status" id="hexabot-status" role="status">Loading the walking study. The build details and photographs are ready below.</p>
+        <noscript><p class="case-note">Enable JavaScript for the 3D demonstration. You can still explore the system and my original build photographs below.</p></noscript>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="hexabot-system-title">
+      <p class="case-kicker">FROM A COMMAND TO A FOOTSTEP</p>
+      <h2 id="hexabot-system-title">What I put together.</h2>
+      <div class="case-grid">
+        <article class="case-step"><span>01 / COMPUTE</span><h3>One ESP32.</h3><p>The controller communicates with both servo boards over I²C, using GPIO 21 and 22.</p></article>
+        <article class="case-step"><span>02 / DISTRIBUTE</span><h3>Two PWM boards.</h3><p>Two PCA9685 controllers, at addresses 0x40 and 0x60, send 50 Hz PWM signals to the servos. A UBEC regulates the servo supply to 5 V.</p></article>
+        <article class="case-step"><span>03 / MOVE</span><h3>Eighteen joints.</h3><p>Six legs, three MG90S servos per leg. I designed and printed 24 PLA parts, soldered the wiring, and calibrated each joint.</p></article>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="hexabot-photos-title">
+      <p class="case-kicker">OFF THE SCREEN. ON MY BENCH.</p>
+      <h2 id="hexabot-photos-title">The physical build.</h2>
+      <p class="hexabot-gallery-intro">My original project photographs, showing earlier assembly stages.</p>
+      <div class="hexabot-gallery">
+        <figure><img src="assets/hexabot-assembly.jpg" alt="My supported HexaBot during assembly, with exposed servo wiring and printed black structural parts" width="1800" height="1350" loading="lazy"><figcaption><span>01 / ASSEMBLY</span>The printed frame and servo wiring during an earlier build stage.</figcaption></figure>
+        <figure><img src="assets/hexabot-joint-detail.jpg" alt="My hand holding a printed HexaBot bracket with a servo, pivot, and routed wires during assembly" width="1350" height="1800" loading="lazy"><figcaption><span>02 / JOINT DETAIL</span>A closer look at the printed bracket, servo, pivot, and cable routing.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="case-section hexabot-current" aria-labelledby="hexabot-current-title">
+      <div><p class="case-kicker">STILL ON MY BENCH</p><h2 id="hexabot-current-title">Make it. Test it. Rework it.</h2></div>
+      <div><p>Earlier revisions walked forward and backward, turned, and sidestepped, with desktop and phone hold-to-walk control over ESP32 Wi-Fi. My current work focuses on paired gait and a V2 redesign.</p><p class="case-note">The browser gait explains the mechanism. It does not measure or demonstrate the physical robot’s current firmware performance.</p><a class="case-source-link" href="https://github.com/sulav-badal/Hexapod" target="_blank" rel="noopener noreferrer">Open the HexaBot repository <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="case-next" aria-label="Explore another project"><p>Another part of my bench.</p><a href="watering.html"><span>SENSING &amp; AUTOMATION</span><strong>Automatic plant watering <i aria-hidden="true">↗</i></strong></a><a href="balance.html"><span>FEEDBACK &amp; CONTROL</span><strong>Self-balancing robot <i aria-hidden="true">↗</i></strong></a></section>
+  </main>
+  <footer class="case-footer"><a href="index.html#work">Back to all projects <span aria-hidden="true">↖</span></a><span>SULAV BADAL / DENTON, TEXAS</span></footer>
+</body>
+</html>
