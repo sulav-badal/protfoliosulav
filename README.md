@@ -2,7 +2,7 @@
 
 Live site: **https://sulavbadal.com.np/** (canonical hostname: `www.sulavbadal.com.np`).
 
-An electrical-engineering portfolio that opens directly into a scroll-driven HexaBot walkthrough. The introduction, controller, wiring, joints, and original build photographs share one continuous scene. A separate wire-to-PCB soldering scene and hanging cable lead into the project pages. Workshop sound starts muted and is synthesized locally after the visitor enables it. The former electronics lab and its controls have been removed from the homepage.
+An electrical-engineering portfolio that opens directly into a scroll-driven HexaBot walkthrough. The introduction, controller, wiring, joints, and original build photographs share one continuous scene. A separate wire-to-PCB soldering scene and hanging cable lead into the project pages. This sequence uses about 20% less scroll travel than the previous version, keeping all soldering and cable-following stages. Workshop sound starts muted and is synthesized locally after the visitor enables it. The former electronics lab and its controls have been removed from the homepage.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ Open `http://127.0.0.1:4173/`. The website files live at the repository root. Th
 
 ## Project pages
 
-The homepage project cards and opening links navigate to ordinary HTML pages, so project navigation and build descriptions work without JavaScript:
+Each project now states “My contribution” and “Current status” on its homepage card and dedicated page. The homepage project cards and opening links navigate to ordinary HTML pages, so project navigation and build descriptions work without JavaScript:
 
 - `hexabot.html` — walking playback, manual gait positioning, ESP32/wiring/joint inspection, and original assembly photographs.
 - `watering.html` — adjustable soil moisture, dry/wet scenarios, and a simulated sensor-to-watering feedback loop.

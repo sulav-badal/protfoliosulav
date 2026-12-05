@@ -55,3 +55,13 @@
 @media(max-width:600px){.hero h1{font-size:clamp(3.6rem,11vw,4.45rem)}.hero-project-links{margin-top:24px;gap:8px 18px;font-size:.8125rem}.hero-project-links>span{font-size:.6875rem}.hero-location{margin-top:25px}.project-card-link .study-copy h3{font-size:2rem}.project-open-badge{top:16px;right:15px}.project-card-link .small-project-art{height:250px;min-height:0}.work-introduction .project-open-hint{margin-top:15px}.project-card-link .study-copy .project-link{padding-top:18px}.project-card-link .project-link b{font-size:1rem}}
 @media(max-width:370px){.hero h1{font-size:3.5rem}.hero-project-links{gap:8px 15px;font-size:.75rem}.project-card-link .study-copy h3{font-size:1.85rem}}
 @media(prefers-reduced-motion:reduce){.project-study,.project-card-link .small-project-art,.project-card-link .project-link>span[aria-hidden]{transition:none}}
+
+/* A shorter PCB-to-projects handoff preserves the complete solder and cable path. */
+.home-hexapod .connection-experience{height:235svh;min-height:1500px}
+.home-hexapod .work>.section-heading{min-height:330px;margin-bottom:38px;padding-right:21%;gap:35px}
+.home-hexapod .work-introduction{padding-top:21px;max-width:310px}
+.home-hexapod .hanging-wire{height:460px}
+@media(max-width:1100px){.home-hexapod .work>.section-heading{min-height:330px}.home-hexapod .work-introduction{padding-top:23px;max-width:440px}}
+@media(max-width:820px){.home-hexapod .work>.section-heading{min-height:320px;margin-bottom:32px;padding-right:23%}.home-hexapod .hanging-wire{height:420px}}
+@media(max-width:600px){.home-hexapod .connection-experience{height:245svh;min-height:1500px}.home-hexapod .work>.section-heading{min-height:300px;padding-right:70px;margin-bottom:30px}.home-hexapod .work-introduction{padding-top:21px;max-width:270px}.home-hexapod .hanging-wire{height:380px}}
+@media(max-width:370px){.home-hexapod .work>.section-heading{min-height:300px;padding-right:63px}.home-hexapod .hanging-wire{height:375px}}
