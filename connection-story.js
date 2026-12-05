@@ -6,6 +6,8 @@ const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 // The cable rests on the bench, curls over its front edge, then hangs under its own weight.
 const outgoingPoints = [[1.55,.72,.06],[3.25,.38,.75],[5.2,.24,1.25],[6.15,.23,1.91],[6.72,.08,2.35],[7.04,-1.6,2.76],[7.0,-4.7,2.93],[6.77,-9,2.85],[6.7,-16,2.78],[6.78,-25,2.71],[6.72,-36,2.69],[6.82,-49,2.64]];
 const outgoingCurve = new THREE.CatmullRomCurve3(outgoingPoints.map(p => new THREE.Vector3(...p)), false, 'centripetal');
+// Include the bare lead so the single illustrative signal begins on the PCB pad.
+const signalCurve = new THREE.CatmullRomCurve3([[.25,.755,.04],[.72,.735,.04],...outgoingPoints].map(p => new THREE.Vector3(...p)), false, 'centripetal');
 
 /** The same deterministic poses drive rendering and continuity checks. */
 export function sampleConnectionState(progress, aspect = 1.6) {
@@ -17,7 +19,8 @@ export function sampleConnectionState(progress, aspect = 1.6) {
   const withdraw = smooth(.58, .69, p);
   const flow = smooth(.41, .58, p);
   const current = smooth(.67, 1, p);
-  const contact = [-.06, .815, .13];
+  // The working point touches the pad while the side of the tinned tip heats the lead.
+  const contact = [-.06, .642, .12];
   const tip = mix([4.8, 7.9, -2.3], contact, approach);
   const tipPosition = mix(tip, [5.6, 8.4, -3.7], withdraw);
   const feedIn = smooth(.32, .43, p), feedOut = smooth(.57, .65, p);
@@ -61,7 +64,7 @@ export function sampleConnectionState(progress, aspect = 1.6) {
   };
 }
 
-/** One tactile wire connection, assembled by scrolling through its making. */
+/** A wire soldered to a PCB pad, assembled by scrolling through its making. */
 export function initConnectionStory(container, { reducedMotion = false, onReady, onPhase, initialProgress = 0 } = {}) {
   let renderer, disposed=false, suspended=false, visible=true, frame=0, priorTime=0, ready=false;
   let goal=clamp01(initialProgress), progress=clamp01(initialProgress), settle=80, lastPhase='', time=0;
@@ -141,6 +144,9 @@ export function initConnectionStory(container, { reducedMotion = false, onReady,
   const gripMaterial=material(0x203c36,.83);gripMaterial.bumpMap=grain;gripMaterial.bumpScale=.013;
   const rubber=material(0x17211b,.94);rubber.bumpMap=grain;rubber.bumpScale=.012;
   const solderMaterial=material(0xbcc3b5,.34,.94);solderMaterial.bumpMap=brushed;solderMaterial.bumpScale=.008;
+  const substrate=material(0x70623b,.86),solderMask=material(0x174d38,.59,.12),maskedTrace=material(0x296a4e,.56,.14);
+  solderMask.bumpMap=grain;solderMask.bumpScale=.0018;
+  const padCopper=material(0xc38b54,.43,.84),plating=material(0xbca579,.46,.86),silkscreen=material(0xd5dfc9,.81);
   function mesh(geometry,mat,parent,x=0,y=0,z=0){const m=new THREE.Mesh(geometry,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
   function box(w,h,d,mat,parent,x=0,y=0,z=0){return mesh(new THREE.BoxGeometry(w,h,d),mat,parent,x,y,z);}
   function cylinder(r,h,mat,parent,x=0,y=0,z=0,segments=28){return mesh(new THREE.CylinderGeometry(r,r,h,segments),mat,parent,x,y,z);}
@@ -149,11 +155,87 @@ export function initConnectionStory(container, { reducedMotion = false, onReady,
   const floor=mesh(new THREE.PlaneGeometry(100,22),new THREE.MeshStandardMaterial({map:benchMap,color:0xa7afa1,roughness:.96,bumpMap:grain,bumpScale:.018}),scene,0,-.035,-9.05);
   floor.rotation.x=-Math.PI/2;floor.castShadow=false;
   box(100,.30,.12,material(0x17221b,.98),scene,0,-.20,1.98);
-  const leftWire=new THREE.Group(),rightWire=new THREE.Group();scene.add(leftWire,rightWire);
-  const leftPoints=[[-15,.24,3.8],[-10,.24,2.2],[-6,.24,1.4],[-3.4,.38,.6],[-1.55,.72,.04]];
-  tube(leftPoints,.23,pvc,leftWire,110,16);tube(outgoingPoints,.23,pvc,rightWire,340,16);
+  // A supported FR-4 board leaves the working pad open at its near right edge.
+  // Most tracks remain under green solder mask; only pads and plated rings are bare.
+  const pcb=new THREE.Group();scene.add(pcb);
+  const boardShape=new THREE.Shape(),hw=2.4,hd=1.76,corner=.15;
+  boardShape.moveTo(-hw+corner,-hd);boardShape.lineTo(hw-corner,-hd);boardShape.quadraticCurveTo(hw,-hd,hw,-hd+corner);
+  boardShape.lineTo(hw,hd-corner);boardShape.quadraticCurveTo(hw,hd,hw-corner,hd);boardShape.lineTo(-hw+corner,hd);
+  boardShape.quadraticCurveTo(-hw,hd,-hw,hd-corner);boardShape.lineTo(-hw,-hd+corner);boardShape.quadraticCurveTo(-hw,-hd,-hw+corner,-hd);
+  for(const x of[-2.07,2.07])for(const z of[-1.43,1.43]){
+    const hole=new THREE.Path();hole.absarc(x,z,.096,0,Math.PI*2,true);boardShape.holes.push(hole);
+  }
+  const board=mesh(new THREE.ExtrudeGeometry(boardShape,{depth:.18,bevelEnabled:false,curveSegments:14}),substrate,pcb,-1.8,.42,-.2);board.rotation.x=-Math.PI/2;
+  const mask=mesh(new THREE.ShapeGeometry(boardShape,14),solderMask,pcb,-1.8,.603,-.2);mask.rotation.x=-Math.PI/2;
+  function flatTrace(points,width=.047,mat=maskedTrace){
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],b=points[i],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
+      const strip=box(width,.006,length+.012,mat,pcb,(a[0]+b[0])/2,.611,(a[1]+b[1])/2);strip.rotation.y=Math.atan2(dx,dz);
+    }
+  }
+  function roundPad(x,z,r=.085){
+    const ring=mesh(new THREE.RingGeometry(r*.43,r,28),plating,pcb,x,.618,z);ring.rotation.x=-Math.PI/2;
+    const hole=mesh(new THREE.CircleGeometry(r*.40,20),black,pcb,x,.616,z);hole.rotation.x=-Math.PI/2;
+  }
+  function label(text,x,z,width=.55,height=.13){
+    const map=canvasTexture(512,128,(ctx,w,h)=>{ctx.clearRect(0,0,w,h);ctx.fillStyle='#d5dfc9';ctx.font='500 72px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,w/2,h/2);});
+    const mat=new THREE.MeshStandardMaterial({map,transparent:true,roughness:.85,depthWrite:false});
+    const plaque=mesh(new THREE.PlaneGeometry(width,height),mat,pcb,x,.623,z);plaque.rotation.x=-Math.PI/2;plaque.castShadow=false;
+  }
+  for(const x of[-3.87,.27])for(const z of[-1.63,1.23]){
+    cylinder(.12,.42,tarnish,pcb,x,.21,z,24);
+    const ring=mesh(new THREE.RingGeometry(.099,.17,32),plating,pcb,x,.614,z);ring.rotation.x=-Math.PI/2;
+    const rim=torus(.125,.018,steel,pcb,x,.625,z);rim.rotation.x=Math.PI/2;
+  }
+  // The cable is soldered to one generous exposed pad. The small drill and plated
+  // annulus stay visible beside the laid-on stranded lead in the macro view.
+  box(.90,.015,.57,padCopper,pcb,-.14,.617,.04);
+  roundPad(-.34,.04,.13);flatTrace([[-.60,.04],[-.97,.04],[-1.27,-.27],[-2.14,-.27]],.10);
+  label('OUT +',-.35,.56,.56,.13);label('J1',.17,-.44,.22,.11);
+  flatTrace([[-3.55,1.03],[-3.55,.50],[-2.86,-.19],[-2.43,-.19]],.055);
+  flatTrace([[-3.23,1.03],[-3.23,.72],[-2.56,.72],[-2.02,.18]],.065);
+  flatTrace([[-2.90,1.03],[-2.90,1.16],[-1.32,1.16],[-.83,.67],[-.48,.67]],.055);
+  flatTrace([[-1.63,-.49],[-1.10,-.49],[-.81,-.78],[-.48,-.78],[-.48,-1.24]],.047);
+  flatTrace([[-2.17,-.99],[-2.17,-1.29],[-3.52,-1.29]],.055);
+  flatTrace([[-3.20,-.50],[-3.42,-.72],[-3.42,-1.06]],.047);
+  flatTrace([[-1.87,.18],[-1.87,.77],[-1.22,.77]],.06);
+  flatTrace([[-1.46,.80],[-.83,.80],[-.65,.98]],.04);
+  // A modest SOIC package with individual tinned leads, plus realistic passives.
+  box(.82,.12,.60,black,pcb,-2.08,.685,-.53);
+  for(let i=0;i<8;i++)for(const sign of[-1,1]){
+    const x=-2.42+i*.096;
+    box(.045,.012,.16,solderMaterial,pcb,x,.626,-.53+sign*.39);
+    const lead=box(.027,.043,.14,steel,pcb,x,.646,-.53+sign*.32);lead.rotation.x=-sign*.17;
+  }
+  const packageDot=mesh(new THREE.CircleGeometry(.035,16),silkscreen,pcb,-2.36,.748,-.69);packageDot.rotation.x=-Math.PI/2;
+  label('U1',-2.08,-1.12,.25,.12);
+  function resistor(x,z,rotation=0){
+    const group=new THREE.Group();pcb.add(group);group.position.set(x,.625,z);group.rotation.y=rotation;
+    box(.33,.064,.16,material(0x45463c,.7),group,0,.043,0);
+    for(const sx of[-.18,.18]){box(.11,.016,.18,solderMaterial,group,sx,.007,0);box(.06,.061,.165,steel,group,sx*.81,.039,0);}
+    box(.10,.002,.009,silkscreen,group,-.018,.077,0);
+  }
+  resistor(-1.22,.77);resistor(-2.70,.51,Math.PI/2);resistor(-3.32,-.46,Math.PI/2);
+  label('R1',-1.25,1.04,.25,.11);label('R2',-2.45,.52,.25,.11);
+  const ceramic=material(0xbca878,.69);
+  for(const [x,z]of[[-2.94,-.89],[-1.20,-.78]]){
+    box(.24,.07,.14,ceramic,pcb,x,.665,z);
+    for(const sx of[-.13,.13])box(.08,.03,.16,solderMaterial,pcb,x+sx,.635,z);
+  }
+  label('C1',-1.2,-1.07,.24,.11);
+  const header=box(2.16,.19,.22,black,pcb,-2.48,.715,1.03);
+  for(let pin=0;pin<8;pin++){
+    const x=-3.43+pin*.27;roundPad(x,1.03,.077);cylinder(.024,.42,plating,pcb,x,.82,1.03,8);
+  }
+  label('1',-3.63,.78,.11,.11);label('GND  VCC  IO',-2.45,1.40,1.18,.11);
+  label('CONTROL',-3.15,.11,.68,.16);label('REV A',-3.15,-.08,.43,.10);
+  // Fine plated vias and sparse silk outlines carry scale without neon circuitry.
+  for(const [x,z]of[[-3.56,-.25],[-2.95,.20],[-2.81,.88],[-1.45,.41],[-.86,-1.12],[-.72,.94],[-3.50,-1.12]])roundPad(x,z,.042);
+  flatTrace([[-2.60,-1.04],[-2.60,-.04],[-1.56,-.04],[-1.56,-1.04],[-2.60,-1.04]],.009,silkscreen);
+  const rightWire=new THREE.Group();scene.add(rightWire);
+  tube(outgoingPoints,.23,pvc,rightWire,340,16);
   const bareStart=1.55,bareEnd=.25;
-  for(const [group,sign]of[[leftWire,-1],[rightWire,1]]){
+  for(const [group,sign]of[[rightWire,1]]){
     const ring=mesh(new THREE.RingGeometry(.163,.233,40),pvcCut,group,sign*bareStart,.72,.04);ring.rotation.y=Math.PI/2;ring.material=pvcCut.clone();ring.material.side=THREE.DoubleSide;
     const lip=torus(.202,.025,pvc,group,sign*bareStart,.72,.04);lip.rotation.y=Math.PI/2;
     for(let strand=0;strand<7;strand++){
@@ -162,7 +244,7 @@ export function initConnectionStory(container, { reducedMotion = false, onReady,
       for(let j=0;j<=54;j++){
         const t=j/54,x=sign*(bareStart+(bareEnd-bareStart)*t);
         const angle=baseAngle+t*1.68+sign*.12;
-        pts.push([x,.72+Math.cos(angle)*radius, .04+Math.sin(angle)*radius+sign*t*t*.026]);
+        pts.push([x,.72+Math.cos(angle)*radius+t*t*.035, .04+Math.sin(angle)*radius+sign*t*t*.026]);
       }
       tube(pts,.035,copper,group,74,8);
       const tip=pts[pts.length-1];const cap=mesh(new THREE.CircleGeometry(.0345,12),copperEnd,group,...tip);cap.rotation.y=sign*Math.PI/2;
@@ -170,41 +252,28 @@ export function initConnectionStory(container, { reducedMotion = false, onReady,
       const glint=pts.map(([x,y,z])=>[x,y+.023,z+.006]);tube(glint,.004,material(0xd8a66f,.4,.8),group,60,4);
     }
   }
-  // Small third-hand fixtures hold the conductors steady above the surface.
-  const fixtures=[];
-  for(const [sign,group]of[[-1,leftWire],[1,rightWire]]){
-    const f=new THREE.Group();group.add(f);f.position.set(sign*2.23,0,.12);fixtures.push(f);
-    cylinder(.48,.11,black,f,0,.035,0,40);cylinder(.34,.035,steel,f,0,.112,0,36);
-    cylinder(.062,.40,steel,f,0,.31,0,20);
-    const bolt=cylinder(.12,.17,tarnish,f,0,.48,0,16);bolt.rotation.z=Math.PI/2;
-    box(.56,.08,.16,steel,f,sign*.04,.595,0);
-    box(.42,.055,.16,black,f,sign*.04,.64,0);
-    const jaw=box(.45,.06,.15,steel,f,sign*.04,.86,0);jaw.rotation.z=sign*.06;
-    for(let j=0;j<6;j++)box(.025,.025,.16,tarnish,f,-.19+j*.07,.815,0);
-  }
-
-  // The solder wets a short overlap. It grows from a small meniscus, never a falling blob.
-  const joint=new THREE.Group();joint.position.set(0,.73,.04);joint.visible=false;scene.add(joint);
+  // The solder wets the exposed copper pad and climbs around the stranded lead.
+  // Its foot stays on the board; it is a small meniscus, never a floating bead.
+  const joint=new THREE.Group();joint.position.set(-.08,.627,.04);joint.visible=false;scene.add(joint);
   const profile=[];
   for(let i=0;i<=36;i++){
-    const t=i/36,axial=(t-.5)*1.12;
-    const r=.083+Math.sin(Math.PI*t)*.065+Math.sin(t*Math.PI*5)*.003;
+    const t=i/36,axial=t*.205;
+    const r=.22*(1-t)+.055+.026*Math.sin(Math.PI*t);
     profile.push(new THREE.Vector2(r,axial));
   }
   const filletGeometry=new THREE.LatheGeometry(profile,64);
   const filletVertices=filletGeometry.getAttribute('position');
   for(let i=0;i<filletVertices.count;i++){
     const x=filletVertices.getX(i),y=filletVertices.getY(i),z=filletVertices.getZ(i);
-    const radial=Math.hypot(x,z),t=clamp01(y/1.12+.5);
-    // A thin wetted skin follows the twisted bundle instead of hiding it in a blob.
-    const contour=.0065*Math.sin(Math.atan2(z,x)*7-t*2.8)*Math.sin(Math.PI*t);
+    const radial=Math.hypot(x,z),t=clamp01(y/.205);
+    const contour=.0035*Math.sin(Math.atan2(z,x)*7-t*2.8)*Math.sin(Math.PI*t);
     const scale=(radial+contour)/radial;
     filletVertices.setXYZ(i,x*scale,y,z*scale);
   }
   filletGeometry.computeVertexNormals();
-  const solderBody=mesh(filletGeometry,solderMaterial,joint);solderBody.rotation.z=-Math.PI/2;
-  const fluxFilm=mesh(new THREE.SphereGeometry(.24,30,16),new THREE.MeshPhysicalMaterial({color:0x8c632f,roughness:.7,metalness:.05,transparent:true,opacity:.12,depthWrite:false}),scene,0,.729,.04);
-  fluxFilm.scale.set(3.2,.13,1.2);fluxFilm.visible=false;
+  const solderBody=mesh(filletGeometry,solderMaterial,joint);solderBody.scale.set(1.60,1,.87);
+  const fluxFilm=mesh(new THREE.SphereGeometry(.24,30,16),new THREE.MeshPhysicalMaterial({color:0x8c632f,roughness:.7,metalness:.05,transparent:true,opacity:.12,depthWrite:false}),scene,-.08,.631,.04);
+  fluxFilm.scale.set(2.0,.045,1.18);fluxFilm.visible=false;
 
   const iron=new THREE.Group();scene.add(iron);
   const toolAxis=new THREE.Vector3(3.6,6.0,-2.0).normalize();iron.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),toolAxis);
@@ -222,7 +291,7 @@ export function initConnectionStory(container, { reducedMotion = false, onReady,
   cylinder(.12,.4,rubber,iron,0,7.16,0,28);
   tube([[0,7.3,0],[.11,8.3,-.1],[1.3,9.3,-.7],[3.5,9.5,-3.1]],.086,rubber,iron,70,10);
   const solderFeed=new THREE.Group();scene.add(solderFeed);
-  tube([[-4.8,3.7,-1.7],[-3,2.7,-1.15],[-1.5,1.55,-.6],[.0,.82,-.13]],.027,solderMaterial,solderFeed,80,10);
+  tube([[-4.8,3.7,-1.7],[-3,2.7,-1.15],[-1.5,1.55,-.6],[-.04,.655,-.10]],.027,solderMaterial,solderFeed,80,10);
 
   // Soft, sparse flux wisps. No sparks, flames, or repeated flash.
   const smokeTexture=canvasTexture(128,128,(ctx,w,h)=>{
@@ -263,7 +332,7 @@ export function initConnectionStory(container, { reducedMotion = false, onReady,
     jointLamp.intensity=macroLight*24;
     ambient.intensity=1.35+.35*hangingLight;
     rim.intensity=1.45+.35*hangingLight;
-    leftWire.position.x=.35*state.align;rightWire.position.x=-.35*state.align;
+    rightWire.position.x=-.35*state.align;
     iron.position.fromArray(state.tipPosition);iron.visible=state.ironVisible;
     solderFeed.position.fromArray(state.feedPosition);solderFeed.visible=state.feedVisible;
     joint.visible=state.flow>.001;joint.scale.set(.12+.88*state.flow,.12+.88*state.flow,.12+.88*state.flow);
@@ -277,9 +346,9 @@ export function initConnectionStory(container, { reducedMotion = false, onReady,
       s.material.opacity=reducedMotion?0:state.smoke*.16*Math.sin(age*Math.PI);
       s.material.rotation=age*.5+i*.8;
     });
-    const trace=outgoingCurve.getPoint(state.current*.94);trace.x-=.35*state.align;
-    const edgeTurn=smooth(.30,.46,state.current*.94);
-    trace.y+=.235*(1-edgeTurn);trace.z+=.235*edgeTurn;
+    const trace=signalCurve.getPoint(state.current*.94);trace.x-=.35*state.align;
+    const edgeTurn=smooth(.43,.58,state.current*.94),jacketRadius=.12+.115*smooth(.06,.17,state.current*.94);
+    trace.y+=jacketRadius*(1-edgeTurn);trace.z+=jacketRadius*edgeTurn;
     const traceEnvelope=smooth(.67,.70,progress)*(1-smooth(.97,1,progress));
     tracer.position.copy(trace);tracer.material.opacity=reducedMotion?0:traceEnvelope*.82;
     tracerCore.position.copy(trace);tracerCore.visible=!reducedMotion&&traceEnvelope>.01;

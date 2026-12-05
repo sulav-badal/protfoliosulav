@@ -30,7 +30,7 @@
 .hexabot-gait:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
 .hexabot-gait-help{font-size:.8125rem;line-height:1.5;color:#a6b6a3;margin:0 0 14px}
 .hexabot-gallery-intro{max-width:600px;color:#aebeae;line-height:1.7;margin:16px 0 30px}
-.hexabot-gallery{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+.hexabot-gallery{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:32px;align-items:start}
 .hexabot-gallery figure{margin:0;min-width:0;border:1px solid var(--line);background:#1b251e}
 .hexabot-gallery img{display:block;width:100%;height:380px;object-fit:cover;object-position:center}
 .hexabot-gallery figure:nth-child(2) img{object-position:center 45%}
@@ -45,3 +45,10 @@
 @media(max-width:900px){.hexabot-gallery img{height:310px}.hexabot-current{gap:30px}}
 @media(max-width:680px){.hexabot-page .hexabot-viewport{height:340px;min-height:340px!important;flex-basis:340px}.hexabot-page .demo-panel{padding:22px 18px;gap:13px}.hexabot-controls{padding:13px 14px;gap:12px;grid-template-columns:1fr}.hexabot-mode-controls{gap:6px}.hexabot-page .hexabot-mode{font-size:.75rem;padding:10px 6px}.hexabot-playback{grid-column:1/-1}.hexabot-scrub-label{font-size:.75rem}.hexabot-scene-note{top:7%;left:5%;font-size:.5625rem;gap:3px}.hexabot-gallery{grid-template-columns:1fr;gap:20px}.hexabot-gallery img{height:auto;max-height:420px;object-fit:cover}.hexabot-gallery figure:nth-child(2) img{height:370px}.hexabot-current{display:block}.hexabot-current>div+div{margin-top:25px}.hexabot-component{margin:4px 0}.hexabot-label{padding:7px 9px;max-width:160px;min-width:110px}.hexabot-label strong,.hexabot-label span{font-size:.6875rem}}
 @media(prefers-reduced-motion:reduce){.hexabot-scene-note{transition:none}}
+
+/* The real assembly photo keeps its subject and loses the rectangular background. */
+.hexabot-gallery .hexabot-cutout-figure{border:0;background:transparent}
+.hexabot-gallery .hexabot-build-cutout{height:430px;object-fit:contain;object-position:center;padding:0;background:transparent;filter:drop-shadow(0 16px 22px #0004)}
+.hexabot-cutout-figure figcaption{padding-left:0;padding-right:0}
+@media(max-width:900px){.hexabot-gallery .hexabot-build-cutout{height:340px}}
+@media(max-width:680px){.hexabot-gallery .hexabot-build-cutout{height:auto;max-height:440px;min-height:230px;object-fit:contain}.hexabot-cutout-figure figcaption{padding-top:12px}}

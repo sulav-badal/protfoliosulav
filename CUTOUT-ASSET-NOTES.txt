@@ -1,0 +1,8 @@
+HexaBot background extraction
+
+Source: assets/hexabot-assembly.jpg, Sulav's original assembly-stage photograph from his public Hexapod project. See PHOTO-PROVENANCE.md.
+Output: assets/hexabot-cutout.png.
+Tool: built-in image_gen, transparent_background=true. The user requested keeping the same robot picture and removing surrounding clutter so it blends into the website. The original source is retained. This derivative is labelled as a background-removed assembly-stage image; it is not presented as an untouched photograph or current performance evidence.
+
+Final prompt:
+Use case: background-extraction. Edit the supplied HexaBot photograph only. Remove the entire surrounding background, including the table, bottles, laptop, tools, room, and temporary support beneath the robot. Make those areas genuinely transparent. Preserve the photographed robot exactly: same perspective, pose, black printed parts, servos, screws, all colored wires and their loops, proportions, surface texture, and lighting. Do not redesign, repaint, add parts, straighten wires, or invent hidden geometry. Keep fine wire edges clean with no background halos. Center the complete visible robot with modest transparent padding. No text or decorative effects.

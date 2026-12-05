@@ -2,7 +2,7 @@
 
 Live site: **https://sulavbadal.com.np/** (canonical hostname: `www.sulavbadal.com.np`).
 
-An electrical-engineering portfolio with a local Three.js workbench, Engineering Vision enabled by default, a scroll-driven HexaBot walkthrough, original build-photo reveal, a separate soldering scene, a hanging cable transition, and an optional balancing-robot experiment. Workshop sound starts muted and is synthesized locally after the visitor enables it.
+An electrical-engineering portfolio that opens directly into a scroll-driven HexaBot walkthrough. The introduction, controller, wiring, joints, and original build photographs share one continuous scene. A separate wire-to-PCB soldering scene and hanging cable lead into the project pages. Workshop sound starts muted and is synthesized locally after the visitor enables it. The former electronics lab and its controls have been removed from the homepage.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ The homepage project cards and opening links navigate to ordinary HTML pages, so
 - `balance.html` — push/drag disturbances, recovery behavior, a simulated body-angle graph, pause, and reset.
 - `meropaw.html` — a static case study of the Python pet-management application, its normalized data models, and supported workflows.
 
-The three hardware demonstrations use local Three.js modules and clearly distinguish browser behavior from physical build results. The Meropaw case study needs no JavaScript. Each page links to other projects and back to the homepage. The original homepage entrance, workbench, HexaBot scroll sequence, and separate soldering sequence remain available.
+The three hardware demonstrations use local Three.js modules and clearly distinguish browser behavior from physical build results. The Meropaw case study needs no JavaScript. Each page links to other projects and back to the homepage. The brief homepage entrance, changing HexaBot scroll chapters, and separate soldering sequence remain available. A persistent Projects shortcut provides direct access to the individual pages.
 
 ## Hosting
 
@@ -33,6 +33,6 @@ The earlier portfolio's files and the `portfolio-3d/` project remain in reposito
 
 Project claims are drawn from Sulav's résumé. The balancing robot credits the Elegoo reference design. Browser animations, readouts, and firmware sketches are illustrative. The balance plot contains simulation values, not measurements from physical hardware. Reduced-motion and WebGL fallback paths are included.
 
-The final HexaBot reveal uses unchanged original assembly and servo-joint photographs, clearly labelled as earlier build stages. See `PHOTO-PROVENANCE.md`. No video is loaded or played by the portfolio.
+The final HexaBot reveal uses a background-removed cutout of Sulav’s original assembly photograph and an unchanged servo-joint photograph. Both are labelled as earlier build stages, and the cutout is labelled as an edited background. See `PHOTO-PROVENANCE.md`. No video is loaded or played by the portfolio.
 
-Conceptual workbench images are distinguished from actual project photographs. See `ASSET-NOTES.txt`, `CONNECTION-ASSET-NOTES.txt`, and `RESEARCH-NOTES.md` for prompts, provenance, and design references. Third-party font and Three.js license notices are under `assets/`.
+Conceptual workbench images are distinguished from actual project photographs. See `ASSET-NOTES.txt`, `CONNECTION-ASSET-NOTES.txt`, and `RESEARCH-NOTES.md` for prompts, provenance, and design references. `CUTOUT-ASSET-NOTES.txt` records the built-in image-editing tool and final background-extraction prompt. Third-party font and Three.js license notices are under `assets/`.

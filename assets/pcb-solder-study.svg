@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" role="img" aria-labelledby="pcb-title pcb-description">
+  <title id="pcb-title">A wire soldered to a circuit-board pad</title>
+  <desc id="pcb-description">Illustrative macro study of a green printed circuit board with copper tracks, vias, small components, and a tinned connection pad. An insulated burgundy wire is soldered to that pad and curves downward off the lower edge.</desc>
+  <defs>
+    <linearGradient id="pcb-mask" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#284d3c"/><stop offset=".47" stop-color="#1d4030"/><stop offset="1" stop-color="#153226"/>
+    </linearGradient>
+    <linearGradient id="pcb-fr4" x2="0" y2="1"><stop stop-color="#6b7250"/><stop offset="1" stop-color="#3b4933"/></linearGradient>
+    <linearGradient id="pad-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5e6b64"/><stop offset=".2" stop-color="#acb5a7"/><stop offset=".49" stop-color="#d5d6c2"/><stop offset=".7" stop-color="#87948a"/><stop offset="1" stop-color="#4c5b55"/></linearGradient>
+    <linearGradient id="solder-metal" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#d7ddd0"/><stop offset=".3" stop-color="#a8b7ac"/><stop offset=".62" stop-color="#71877b"/><stop offset="1" stop-color="#3a5145"/></linearGradient>
+    <linearGradient id="copper-lead" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b27f50"/><stop offset=".32" stop-color="#dab181"/><stop offset=".58" stop-color="#9a663e"/><stop offset="1" stop-color="#c18d59"/></linearGradient>
+    <linearGradient id="wire-jacket" x1="1180" y1="620" x2="1256" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#3d211e"/><stop offset=".24" stop-color="#6a352d"/><stop offset=".51" stop-color="#8b493a"/><stop offset=".75" stop-color="#623029"/><stop offset="1" stop-color="#38201d"/></linearGradient>
+    <linearGradient id="iron-barrel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1b2422"/><stop offset=".3" stop-color="#50615a"/><stop offset=".6" stop-color="#78827a"/><stop offset="1" stop-color="#242f2a"/></linearGradient>
+    <radialGradient id="bench-light"><stop stop-color="#34483a" stop-opacity=".24"/><stop offset="1" stop-color="#101a14" stop-opacity="0"/></radialGradient>
+    <pattern id="mask-grain" width="19" height="17" patternUnits="userSpaceOnUse"><path d="M2 3h1m10 8h1M7 15h1" stroke="#a6b69b" stroke-width=".7" opacity=".1"/><path d="M4 11h1m12-7h1" stroke="#041b10" stroke-width=".8" opacity=".2"/></pattern>
+    <g id="via"><circle r="5" fill="#9a9b6e"/><circle r="2.7" fill="#0b2117"/><path d="M-2.8-2.9a4 4 0 0 1 5.5 0" stroke="#c7c092" stroke-width=".7" fill="none"/></g>
+    <g id="resistor"><rect x="-20" y="-8" width="40" height="16" rx="2" fill="#b0b8a8"/><rect x="-12" y="-8" width="24" height="16" rx="1" fill="#202b25"/><path d="M-16-6v12m32-12v12" stroke="#d1d6c4" stroke-width="1.3" opacity=".7"/></g>
+    <g id="capacitor"><rect x="-14" y="-8" width="28" height="16" rx="2" fill="#a7b29f"/><rect x="-8" y="-8" width="16" height="16" rx="1" fill="#a18c65"/><path d="M-12-5v10m24-10v10" stroke="#cbd4c1" stroke-width="1"/></g>
+    <g id="test-pad"><rect x="-14" y="-10" width="28" height="20" rx="4" fill="#aca875"/><rect x="-10" y="-7" width="20" height="14" rx="3" fill="url(#pad-metal)"/></g>
+  </defs>
+
+  <path fill="#101a14" d="M0 0h1536v1024H0z"/>
+  <ellipse cx="1160" cy="484" rx="500" ry="424" fill="url(#bench-light)"/>
+  <path d="m690 390 569-150 258 298-573 163Z" fill="#07100b" opacity=".6"/>
+  <path d="m674 360 570-149 259 298-570 149Z" fill="#3a4934"/>
+  <path d="m674 360 259 298v18L674 378Z" fill="url(#pcb-fr4)"/>
+  <path d="m933 658 570-149v18l-570 149Z" fill="#2c3c29"/>
+  <path d="m933 658 570-149" stroke="#88906b" stroke-width="1.5" opacity=".65"/>
+
+  <!-- Components and copper remain attached to the board's physical surface. -->
+  <g transform="matrix(.92 -.24 .54 .62 674 360)">
+    <rect width="620" height="480" fill="url(#pcb-mask)"/>
+    <rect width="620" height="480" fill="url(#mask-grain)"/>
+    <path d="M14 14h592v452H14Z" stroke="#688066" stroke-width="1.2" fill="none" opacity=".56"/>
+    <path d="M44 64h119l38 38h86m-243 27h88l45 45h99m-232 44h80l48-48h24M48 394h82l54-54h96m-103 106v-54l46-46h65m-90-320v40l43 43v35m242-85H414l-33 33v50m199-34h-72l-31 31v49m103 167h-89l-54-54h-51m194 118h-98l-58-58h-48m-31 74v-48l-30-30v-41" stroke="#5b7750" stroke-width="8" fill="none" stroke-linejoin="round" opacity=".55"/>
+    <path d="M45 64h118l38 38h86M44 129h88l45 45h99m-232 44h80l48-48h24M48 394h82l54-54h96m-103 106v-54l46-46h65m-90-320v40l43 43v35m242-85H414l-33 33v50m199-34h-72l-31 31v49m103 167h-89l-54-54h-51m194 118h-98l-58-58h-48m-31 74v-48l-30-30v-41" stroke="#94a26e" stroke-width="1.25" fill="none" stroke-linejoin="round" opacity=".26"/>
+    <path d="M79 271h93l40-40h64m92 0h81l42 42h90m-158-87v-49l38-38m-38 186v46l37 37h87" stroke="#42694b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+    <path d="M422 346h45l37 37h54" stroke="#a79c62" stroke-width="12" fill="none" stroke-linecap="round" opacity=".64"/>
+    <path d="M422 346h45l37 37h54" stroke="#b9ad73" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".58"/>
+    <g fill="#344c32" stroke="#a5a776" stroke-width="2.5"><circle cx="31" cy="31" r="13"/><circle cx="589" cy="31" r="13"/><circle cx="31" cy="449" r="13"/><circle cx="589" cy="449" r="13"/></g>
+    <g fill="#10251a"><circle cx="31" cy="31" r="8"/><circle cx="589" cy="31" r="8"/><circle cx="31" cy="449" r="8"/><circle cx="589" cy="449" r="8"/></g>
+    <g><use href="#via" x="50" y="64"/><use href="#via" x="50" y="129"/><use href="#via" x="50" y="218"/><use href="#via" x="48" y="394"/><use href="#via" x="177" y="442"/><use href="#via" x="198" y="27"/><use href="#via" x="481" y="59"/><use href="#via" x="579" y="118"/><use href="#via" x="579" y="361"/><use href="#via" x="579" y="419"/><use href="#via" x="172" y="271"/><use href="#via" x="449" y="231"/><use href="#via" x="460" y="368"/></g>
+    <g><use href="#resistor" x="166" y="102"/><use href="#resistor" x="147" y="340"/><use href="#resistor" x="453" y="103" transform="rotate(90 453 103)"/><use href="#resistor" x="476" y="285"/><use href="#capacitor" x="243" y="145"/><use href="#capacitor" x="240" y="303"/><use href="#capacitor" x="402" y="188" transform="rotate(90 402 188)"/><use href="#capacitor" x="402" y="275" transform="rotate(90 402 275)"/></g>
+    <g fill="url(#pad-metal)"><path d="M267 163h12v20h-12zm0 28h12v20h-12zm0 28h12v20h-12zm0 28h12v20h-12zm0 28h12v20h-12zm100-112h12v20h-12zm0 28h12v20h-12zm0 28h12v20h-12zm0 28h12v20h-12zm0 28h12v20h-12z"/><path d="M286 151v12h20v-12zm28 0v12h20v-12zm28 0v12h20v-12zm-56 144v12h20v-12zm28 0v12h20v-12zm28 0v12h20v-12z"/></g>
+    <path d="M282 164h82v132h-82z" fill="#07110d"/>
+    <path d="M282 164h82v123h-82z" fill="#1d2721" stroke="#354138" stroke-width="1.3"/>
+    <path d="M285 167h76v4h-76z" fill="#6d796c" opacity=".28"/>
+    <circle cx="294" cy="177" r="3.2" fill="#899383" opacity=".6"/>
+    <g font-family="monospace" font-size="8" fill="#9aa88f" opacity=".73"><text x="300" y="214">CTRL</text><text x="294" y="229">REV 01</text><text x="303" y="245">U1</text></g>
+    <g fill="none" stroke="#a8b99b" stroke-width="1.4" opacity=".65"><path d="M258 146h127v169H258Z"/><path d="M136 87h61v30h-61zm-19 237h61v31h-61zm279 8h43v29h-43z"/></g>
+    <g transform="translate(70 296)"><rect x="0" y="0" width="112" height="35" fill="#0e1913"/><rect x="0" y="-7" width="112" height="32" fill="#202d23" stroke="#354c35" stroke-width="1"/><g fill="#a6a882"><rect x="10" y="-15" width="5" height="28"/><rect x="31" y="-15" width="5" height="28"/><rect x="52" y="-15" width="5" height="28"/><rect x="73" y="-15" width="5" height="28"/><rect x="94" y="-15" width="5" height="28"/></g><path d="M10-15h5m16 0h5m16 0h5m16 0h5m16 0h5" stroke="#d8c995" stroke-width="1.6"/></g>
+    <g font-family="monospace" font-size="10" fill="#b2c0a5" opacity=".65"><text x="80" y="353">J1</text><text x="138" y="76">R2</text><text x="115" y="374">R5</text><text x="401" y="320">TP1</text><text x="501" y="446">GND</text><text x="370" y="41">PCB / 01</text></g>
+    <use href="#test-pad" x="543" y="252"/>
+    <use href="#test-pad" x="543" y="293"/>
+    <rect x="393" y="328" width="49" height="36" rx="8" fill="#b2a36e"/>
+    <rect x="397" y="331" width="41" height="30" rx="6" fill="url(#pad-metal)"/>
+    <path d="M398 344c2-13 32-14 38-3l-1 11c-5 10-31 10-37-1Z" fill="url(#solder-metal)" stroke="#6c8070" stroke-width="1"/>
+    <path d="M404 337c7-4 20-4 26 0" stroke="#ecedde" stroke-opacity=".68" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Exposed strands enter the solder fillet; insulation begins beyond the pad. -->
+  <path d="M1243 480c8 9 13 22 16 38" stroke="#07100b" stroke-opacity=".45" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <g stroke="url(#copper-lead)" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M1243 477c8 7 12 20 14 35"/><path d="M1246 477c8 10 13 19 14 36"/><path d="M1242 480c7 11 13 21 13 34"/><path d="M1248 480c5 9 9 21 9 34"/></g>
+  <path d="M1258 515c9 42 54 67 57 118 5 81-84 110-85 198l-1 214" stroke="#07100c" stroke-width="27" stroke-opacity=".55" fill="none" stroke-linecap="round"/>
+  <path d="M1258 515c9 42 54 67 57 118 5 81-84 110-85 198l-1 214" stroke="#3e211d" stroke-width="21" fill="none" stroke-linecap="round"/>
+  <path d="M1258 515c9 42 54 67 57 118 5 81-84 110-85 198l-1 214" stroke="url(#wire-jacket)" stroke-width="17" fill="none" stroke-linecap="round"/>
+  <path d="M1254 519c11 42 55 68 57 115 4 81-84 111-85 197l-1 214" stroke="#ba7b60" stroke-width="1.5" stroke-opacity=".26" fill="none" stroke-linecap="round"/>
+  <path d="m1251 514 13-2" stroke="#2c1c17" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- A restrained tool edge establishes macro scale without obscuring the pad. -->
+  <g transform="translate(1456 108) rotate(30)">
+    <path d="M-12 0h24l-2 300-4 36H-6l-4-36Z" fill="url(#iron-barrel)"/>
+    <path d="M-7 330h14l-3 64-4 29-4-29Z" fill="#697c70"/>
+    <path d="M-3 390h6l-2 32h-2Z" fill="#bfaa82"/>
+    <path d="M-7 334h14" stroke="#a4b0a0" stroke-width="1.3"/>
+    <path d="M-10 73h20m-20 11h20m-20 11h20" stroke="#1b2720" stroke-width="2" opacity=".7"/>
+  </g>
+</svg>
